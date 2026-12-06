@@ -1,0 +1,90 @@
+{
+  "inventory_count": 190,
+  "inventory_total_bytes": 5019410,
+  "db_summary": {
+    "exists": true,
+    "tables": {
+      "bounties": {
+        "row_count": 1,
+        "columns": [
+          "request_hash",
+          "requester",
+          "agent",
+          "reward_wei",
+          "deadline",
+          "status",
+          "prompt",
+          "output_hash",
+          "score",
+          "tx_hash",
+          "created_at",
+          "onchain_tx_flag"
+        ],
+        "no_onchain_tx_count": 1,
+        "rows": [
+          {
+            "request_hash": "0x1111111111111111111111111111111111111111111111111111111111111111",
+            "requester": "0x2222222222222222222222222222222222222222",
+            "agent": "0x1111111111111111111111111111111111111111",
+            "reward_wei": "1000000000000000",
+            "deadline": 1700086400,
+            "status": "VERIFIED",
+            "prompt": "2+2?",
+            "output_hash": "0xabababababababababababababababababababababababababababababababab",
+            "score": 100,
+            "tx_hash": null,
+            "created_at": "2026-12-05 10:10:42.876842",
+            "onchain_tx_flag": "no on-chain tx"
+          }
+        ]
+      },
+      "cursor_state": {
+        "row_count": 0,
+        "columns": [
+          "id",
+          "last_block",
+          "updated_at"
+        ],
+        "no_onchain_tx_count": null,
+        "rows": []
+      }
+    },
+    "schema_file": "data/db/schema.sql"
+  },
+  "artifacts": {
+    "copied": [
+      "benchmark/results/deepprove_baseline.csv",
+      "threat-model/out/survival.json",
+      "threat-model/out/survival.png",
+      "contracts/out/AgentEscrow.sol/AgentEscrow.json (ABI only)",
+      "PROGRESS.md",
+      "README.md",
+      "SCOPE.md",
+      "GATES.md",
+      ".env.example",
+      "docker-compose.yml"
+    ],
+    "missing": [
+      "sybil-harness/sybil-wallets.json",
+      "contracts/broadcast/**"
+    ]
+  },
+  "logs_rc": {
+    "git_log": 0,
+    "git_status": 0,
+    "pytest": 0,
+    "forge_test": 0,
+    "forge_coverage": 0,
+    "docker": "not_running"
+  },
+  "redactions_count": 1,
+  "redactions": [
+    {
+      "file": "data/README.md",
+      "pattern": "GROQ_API_KEY="
+    }
+  ],
+  "zip_path": "D:\\LLM_Block_Chain_EXPORT\\LLM_Block_Chain_data_20261205.zip",
+  "zip_size_bytes": 65732,
+  "zip_sha256": "386b4a00cd5ace62ab6aa5945e636d571672041a259da0502d5757e15f482264"
+}

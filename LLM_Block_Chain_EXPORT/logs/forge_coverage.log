@@ -1,0 +1,40 @@
+Warning: optimizer settings and `viaIR` have been disabled for accurate coverage reports.
+If you encounter "stack too deep" errors, consider using `--ir-minimum` which enables `viaIR` with minimum optimization resolving most of the errors.
+See more: https://book.getfoundry.sh/guides/best-practices/stack-too-deep
+No files changed, compilation skipped
+Analysing contracts...
+Running tests...
+
+Ran 13 tests for test/AgentEscrow.t.sol:AgentEscrowTest
+[PASS] testFuzz_CreateBountyRandomReward(uint256) (runs: 256, μ: 187602, ~: 187517)
+[PASS] test_GasSnapshot() (gas: 660076)
+[PASS] test_HappyPath_CreateVerifyFinalize() (gas: 523104)
+[PASS] test_OptimisticValidationAdapter_DefensiveBehavior() (gas: 3700738)
+[PASS] test_Revert_DoubleFinalize() (gas: 440395)
+[PASS] test_Revert_DoubleSettleCrossPaths() (gas: 712333)
+[PASS] test_Revert_DoubleSlash() (gas: 257686)
+[PASS] test_Revert_DoubleVerifyAndSettledVerify() (gas: 467415)
+[PASS] test_Revert_FinalizeBeforeDeadline() (gas: 391327)
+[PASS] test_Revert_SubmitVerificationAfterWindow() (gas: 192512)
+[PASS] test_Revert_TransferFailedAndReentrancy() (gas: 1579984)
+[PASS] test_Revert_ValidationAndEdgeCases() (gas: 724828)
+[PASS] test_SlashPath_RefundsRequester() (gas: 254556)
+Suite result: ok. 13 passed; 0 failed; 0 skipped; finished in 14.91ms (36.40ms CPU time)
+
+Ran 1 test suite in 16.51ms (14.91ms CPU time): 13 tests passed, 0 failed, 0 skipped (13 total tests)
+
+╭-------------------------------------+-----------------+-----------------+-----------------+----------------╮
+| File                                | % Lines         | % Statements    | % Branches      | % Funcs        |
++============================================================================================================+
+| script/Deploy.s.sol                 | 0.00% (0/10)    | 0.00% (0/13)    | 0.00% (0/2)     | 0.00% (0/1)    |
+|-------------------------------------+-----------------+-----------------+-----------------+----------------|
+| src/AgentEscrow.sol                 | 100.00% (45/45) | 100.00% (56/56) | 100.00% (18/18) | 100.00% (6/6)  |
+|-------------------------------------+-----------------+-----------------+-----------------+----------------|
+| src/OptimisticValidationAdapter.sol | 100.00% (25/25) | 100.00% (26/26) | 100.00% (6/6)   | 100.00% (4/4)  |
+|-------------------------------------+-----------------+-----------------+-----------------+----------------|
+| test/AgentEscrow.t.sol              | 90.91% (10/11)  | 83.33% (5/6)    | 50.00% (1/2)    | 100.00% (4/4)  |
+|-------------------------------------+-----------------+-----------------+-----------------+----------------|
+| test/MockValidationRegistry.sol     | 100.00% (11/11) | 100.00% (6/6)   | N/A (0/0)       | 100.00% (5/5)  |
+|-------------------------------------+-----------------+-----------------+-----------------+----------------|
+| Total                               | 89.22% (91/102) | 86.92% (93/107) | 89.29% (25/28)  | 95.00% (19/20) |
+╰-------------------------------------+-----------------+-----------------+-----------------+----------------╯

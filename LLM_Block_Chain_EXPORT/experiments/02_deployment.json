@@ -1,0 +1,38 @@
+{
+  "label": "MOCK REGISTRY ON BASE SEPOLIA",
+  "dataset_classification": "MEASURED-LIVE (Base Sepolia)",
+  "chain_id": 84532,
+  "rpc_url": "https://sepolia.base.org",
+  "deployer": "0x825C46B6012ad4CFE9fB88950eFEaF31d357937d",
+  "validation_registry_used": "0x72216dee38Fa454d660386ED67A96E6B7f613870",
+  "mock_validation_registry_deploy": {
+    "address": "0x72216dee38Fa454d660386ED67A96E6B7f613870",
+    "tx_hash": "0xef64e663fe71973a9440a47960c986a6236fe9b751fec34ed04d9d384d47f8d0",
+    "block_number": 68043761,
+    "gas_used": 637885,
+    "effective_gas_price_wei": 15000000
+  },
+  "agent_escrow_address": "0x362a4db0d8a73843ccf1bfc4151cc8f71e119a51",
+  "optimistic_validation_adapter_address": "0x05103fe97685395786762b5cda734a86c1d59810",
+  "escrow_runtime_code_str_len": 11514,
+  "verified_validationRegistry_call": "0x72216dee38Fa454d660386ED67A96E6B7f613870",
+  "verified_CHALLENGE_WINDOW_call": "86400 [8.64e4]",
+  "deploy_transactions": [
+    {
+      "contract": "AgentEscrow",
+      "address": "0x362a4db0d8a73843ccf1bfc4151cc8f71e119a51",
+      "tx_hash": "0xc741743189edb29889a8c6f21dc6c5f0f9306541f039862f4eafe6690d70655b",
+      "block_number": 68043854,
+      "gas_used": 1320080,
+      "effective_gas_price_wei": 5010000
+    },
+    {
+      "contract": "OptimisticValidationAdapter",
+      "address": "0x05103fe97685395786762b5cda734a86c1d59810",
+      "tx_hash": "0xc294d33d089ca943f69f0e1bf5de3883e3ea287028bdb5fa791bfe623ddc114a",
+      "block_number": 68043854,
+      "gas_used": 629900,
+      "effective_gas_price_wei": 5010000
+    }
+  ]
+}

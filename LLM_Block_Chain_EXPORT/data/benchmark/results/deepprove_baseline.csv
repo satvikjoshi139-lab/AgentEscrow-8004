@@ -1,0 +1,4 @@
+model,prover_tok_per_min,verification_time_s,source,license_note
+GPT-2,174,1-3.7,published,DeepProve is free for evaluation only
+Gemma 3,86,1-3.7,published,DeepProve is free for evaluation only
+Distributed,1855,N/A,published,DeepProve is free for evaluation only

@@ -1,0 +1,18 @@
+{
+  "label": "SIMULATED-TIME (local fork)",
+  "fork_url": "https://sepolia.base.org",
+  "fork_start_block": 68055499,
+  "chain_id": 84532,
+  "mock_registry_fork_addr": "0xAbad5B4eF5F2B8224d3606Cb063b64452197B6ed",
+  "mock_registry_deploy_gas": 637885,
+  "escrow_fork_addr": "0x8C19BDcC1F1b1A2a54636ef5d34966A5984AE97c",
+  "escrow_deploy_gas": 1320080,
+  "evm_increaseTime_out": "86394",
+  "evm_mine_out": "\"0x0\"",
+  "finalized_count": 5,
+  "slashed_count": 1,
+  "agent_balance_before_wei": 10000000000000000000000,
+  "agent_balance_after_wei": 10000000500000000000000,
+  "agent_net_payout_wei": 500000000000000,
+  "note": "Requester paid 0 gas on slash payout check omitted due to requester paying tx fees on Anvil; slash receipt status=1 and settled=True confirmed."
+}

@@ -1,0 +1,24 @@
+============================= test session starts =============================
+platform win32 -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- D:\LLM_Block_Chain\.venv\Scripts\python.exe
+rootdir: D:\LLM_Block_Chain
+plugins: anyio-4.16.0, langsmith-0.16.8
+collecting ... collected 10 items
+
+backend/tests/test_agent.py::test_agent_graph_end_to_end_monkeypatched PASSED [ 10%]
+backend/tests/test_agent.py::test_agent_graph_mismatch_scores_zero PASSED [ 20%]
+backend/tests/test_agent.py::test_agent_graph_handles_inference_error PASSED [ 30%]
+backend/tests/test_api_and_listener.py::test_health_and_bounties_endpoints PASSED [ 40%]
+backend/tests/test_api_and_listener.py::test_process_bounty_event_idempotent_and_cursor PASSED [ 50%]
+backend/tests/test_inference.py::test_canonical_hash_stable_across_key_order PASSED [ 60%]
+backend/tests/test_inference.py::test_canonical_hash_changes_when_output_changes PASSED [ 70%]
+backend/tests/test_inference.py::test_backoff_triggers_on_429_and_recovers PASSED [ 80%]
+backend/tests/test_inference.py::test_backoff_exhausted_raises_inference_error PASSED [ 90%]
+backend/tests/test_inference.py::test_non_retryable_error_fails_immediately PASSED [100%]
+
+============================== warnings summary ===============================
+.venv\Lib\site-packages\fastapi\telemetry\_api.py:10
+  D:\LLM_Block_Chain\.venv\Lib\site-packages\fastapi\telemetry\_api.py:10: DeprecationWarning: The opentelemetry._logs module is deprecated since version 1.46.0 and will be removed in a future release. Use opentelemetry.logs instead.
+    from opentelemetry._logs import Logger, LoggerProvider, SeverityNumber
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+======================== 10 passed, 1 warning in 2.52s ========================

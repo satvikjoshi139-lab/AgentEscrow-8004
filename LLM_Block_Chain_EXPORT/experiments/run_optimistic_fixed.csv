@@ -1,0 +1,2 @@
+request_hash,t_event,t_verify,t_finalize,latency_event_to_verify_s,gas_submit,gas_finalize,reward_wei,lockup_wei_seconds
+0xa68f3e9ea48c81caf05c193ba56b893a9cfcf262915526c146614e509a90935b,1796530881,1796530887,,6.0,196654,0,100000000000000,8640000000000000000

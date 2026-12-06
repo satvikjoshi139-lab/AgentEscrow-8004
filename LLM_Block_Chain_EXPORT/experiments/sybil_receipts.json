@@ -1,0 +1,56 @@
+{
+  "label": "MEASURED-LIVE (Base Sepolia)",
+  "reputation_registry": "0x8004B663056A597Dffe9eCcC1965A193B7388713",
+  "agent_id": 1,
+  "sybil_count": 3,
+  "sybil_receipts": [
+    {
+      "role": "sybil",
+      "address": "0xAF2A662FB02ddf37C61351e7AC8373EC44d2CE92",
+      "first_funder": "0x825C46B6012ad4CFE9fB88950eFEaF31d357937d",
+      "review_tx_hash": "0x2469e865b4d408afbf67d191c51dd81a48a64d2203f2e638092f8034c49b7ffc",
+      "block": 68055144,
+      "status": 1,
+      "gas_used": 173276,
+      "effective_gas_price_wei": 6000000,
+      "from": "0xAF2A662FB02ddf37C61351e7AC8373EC44d2CE92",
+      "to": "0x8004B663056A597Dffe9eCcC1965A193B7388713"
+    },
+    {
+      "role": "sybil",
+      "address": "0xecFffA7E0c91dAA08a54889f16505536A2A76f47",
+      "first_funder": "0x825C46B6012ad4CFE9fB88950eFEaF31d357937d",
+      "review_tx_hash": "0xf98ccc3426b1b68430b2ce714deded267fbe39055a3e90a4cbc718d09f500e9d",
+      "block": 68055159,
+      "status": 1,
+      "gas_used": 173276,
+      "effective_gas_price_wei": 6000000,
+      "from": "0xecFffA7E0c91dAA08a54889f16505536A2A76f47",
+      "to": "0x8004B663056A597Dffe9eCcC1965A193B7388713"
+    },
+    {
+      "role": "sybil",
+      "address": "0xb2b865FE7621243452579A224f20A545f0951b20",
+      "first_funder": "0x825C46B6012ad4CFE9fB88950eFEaF31d357937d",
+      "review_tx_hash": "0xcffebd0d3aaf2a8cb1498135e377abda67cda1a7d46a7ec4dcbb4b9d0b46485b",
+      "block": 68055173,
+      "status": 1,
+      "gas_used": 173276,
+      "effective_gas_price_wei": 6000000,
+      "from": "0xb2b865FE7621243452579A224f20A545f0951b20",
+      "to": "0x8004B663056A597Dffe9eCcC1965A193B7388713"
+    }
+  ],
+  "control_receipt": {
+    "role": "honest_control",
+    "address": "0x825C46B6012ad4CFE9fB88950eFEaF31d357937d",
+    "funding_source": "Ethereum Sepolia L1->Base Sepolia Superbridge (tx 0x3cc710ecaf5f48fe65802387ca9a168ae112ae625f93f2de497fa1cd559ea794)",
+    "review_tx_hash": "0xf12b9b05c28cd96a378da8d142efdf43dd85399a21225022d5a7e80c7cc4d0e9",
+    "block": 68055205,
+    "status": 1,
+    "gas_used": 173324,
+    "effective_gas_price_wei": 6000000,
+    "score": 85,
+    "note": "verified=True in reviews_real.csv is an experimental control label; real ReputationRegistry allows permissionless giveFeedback."
+  }
+}

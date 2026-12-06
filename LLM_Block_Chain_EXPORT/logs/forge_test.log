@@ -1,0 +1,25 @@
+No files changed, compilation skipped
+
+Ran 13 tests for test/AgentEscrow.t.sol:AgentEscrowTest
+[PASS] testFuzz_CreateBountyRandomReward(uint256) (runs: 256, μ: 187621, ~: 187517)
+[PASS] test_GasSnapshot() (gas: 660076)
+Logs:
+  gas_createBounty: 153434
+  gas_submitVerification: 196071
+  gas_finalize: 78830
+  gas_slash: 68734
+
+[PASS] test_HappyPath_CreateVerifyFinalize() (gas: 523104)
+[PASS] test_OptimisticValidationAdapter_DefensiveBehavior() (gas: 3700738)
+[PASS] test_Revert_DoubleFinalize() (gas: 440395)
+[PASS] test_Revert_DoubleSettleCrossPaths() (gas: 712333)
+[PASS] test_Revert_DoubleSlash() (gas: 257686)
+[PASS] test_Revert_DoubleVerifyAndSettledVerify() (gas: 467415)
+[PASS] test_Revert_FinalizeBeforeDeadline() (gas: 391327)
+[PASS] test_Revert_SubmitVerificationAfterWindow() (gas: 192512)
+[PASS] test_Revert_TransferFailedAndReentrancy() (gas: 1579984)
+[PASS] test_Revert_ValidationAndEdgeCases() (gas: 724828)
+[PASS] test_SlashPath_RefundsRequester() (gas: 254556)
+Suite result: ok. 13 passed; 0 failed; 0 skipped; finished in 25.90ms (65.58ms CPU time)
+
+Ran 1 test suite in 31.26ms (25.90ms CPU time): 13 tests passed, 0 failed, 0 skipped (13 total tests)

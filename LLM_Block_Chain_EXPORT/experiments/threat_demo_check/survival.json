@@ -1,0 +1,31 @@
+{
+  "total_reviews": 200,
+  "verified_reviews": 36,
+  "unverified_reviews": 164,
+  "sybil_share": 0.82,
+  "naive_total": 18787.0,
+  "verified_total": 2771.0,
+  "survival_rate": 0.147496,
+  "scenarios": {
+    "all_reviews": {
+      "count": 200,
+      "total_score": 18787.0,
+      "retained_fraction": 1.0
+    },
+    "verified_only": {
+      "count": 36,
+      "total_score": 2771.0,
+      "retained_fraction": 0.147496
+    }
+  },
+  "empirical_reference_ranges": {
+    "sybil_share_pct": [
+      73.5,
+      90.6
+    ],
+    "no_valid_feedback_pct": [
+      15.8,
+      86.8
+    ]
+  }
+}

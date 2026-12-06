@@ -1,0 +1,606 @@
+
+
+                             _   _
+                            (_) | |
+      __ _   _ __   __   __  _  | |
+     / _` | | '_ \  \ \ / / | | | |
+    | (_| | | | | |  \ V /  | | | |
+     \__,_| |_| |_|   \_/   |_| |_|
+
+    1.10.1 (7c15a1dd0c 2026-11-26T18:58:16.215539000Z)
+    https://github.com/foundry-rs/foundry
+
+Available Accounts
+==================
+
+(0) 0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266 (10000.000000000000000000 ETH)
+(1) 0x70997970C51812dc3A010C7d01b50e0d17dc79C8 (10000.000000000000000000 ETH)
+(2) 0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC (10000.000000000000000000 ETH)
+(3) 0x90F79bf6EB2c4f870365E785982E1f101E93b906 (10000.000000000000000000 ETH)
+(4) 0x15d34AAf54267DB7D7c367839AAf71A00a2C6A65 (10000.000000000000000000 ETH)
+(5) 0x9965507D1a55bcC2695C58ba16FB37d819B0A4dc (10000.000000000000000000 ETH)
+(6) 0x976EA74026E726554dB657fA54763abd0C3a0aa9 (10000.000000000000000000 ETH)
+(7) 0x14dC79964da2C08b23698B3D3cc7Ca32193d9955 (10000.000000000000000000 ETH)
+(8) 0x23618e81E3f5cdF7f54C3d65f7FBc0aBf5B21E8f (10000.000000000000000000 ETH)
+(9) 0xa0Ee7A142d267C1f36714E4a8F75612F20a79720 (10000.000000000000000000 ETH)
+
+Private Keys
+==================
+
+(0) 0xac0974bec39a17e36ba4a6b4d238ff944bacb478cbed5efcae784d7bf4f2ff80
+(1) 0x59c6995e998f97a5a0044966f0945389dc9e86dae88c7a8412f4603b6b78690d
+(2) 0x5de4111afa1a4b94908f83103eb1f1706367c2e68ca870fc3fb9a804cdab365a
+(3) 0x7c852118294e51e653712a81e05800f419141751be58f605c371e15141b007a6
+(4) 0x47e179ec197488593b187f80a00eb0da91f1b9d0b13f8733639f19c30a34926a
+(5) 0x8b3a350cf5c34c9194ca85829a2df0ec3153be0318b5e2d3348e872092edffba
+(6) 0x92db14e403b83dfe3df233f83dfa3a0d7096f21ca9b0d6d6b8d88b2b4ec1564e
+(7) 0x4bbbf85ce3377467afe5d46f804f221813b2bb87f24d81f60f1fcdbf7cbf4356
+(8) 0xdbda1821b80551c9d65939329250298aa3472ba22feea921c0cf5d620ea67b97
+(9) 0x2a871d0798f97d79848a013d4936a73bf4cc922c825d33c1cf7073dff6d409c6
+
+Wallet
+==================
+Mnemonic:          test test test test test test test test test test test junk
+Derivation path:   m/44'/60'/0'/0/
+
+
+Fork
+==================
+Endpoint:       https://sepolia.base.org/
+Block number:   68055499
+Block hash:     0xe729d5dd89ed3478ecc917926e73226f842e62b4682fb930d8e9964fbdf05137
+Chain ID:       84532
+
+Base Fee
+==================
+
+5000000
+
+Gas Limit
+==================
+
+120000000
+
+Genesis Timestamp
+==================
+
+1796532975
+
+Genesis Number
+==================
+
+0
+
+Listening on 127.0.0.1:8546
+web3_clientVersion
+eth_chainId
+eth_blockNumber
+eth_accounts
+eth_getBlockByNumber
+eth_chainId
+eth_chainId
+eth_estimateGas
+eth_chainId
+eth_getBlockByNumber
+eth_sendTransaction
+eth_accounts
+eth_chainId
+
+    Transaction: 0xc34cb6e7f65a082e180c03ae817cf83f6035da6a57d69b4446adf08b5e4b30a9
+    Gas used: 46206
+
+    Transaction: 0x52efefac3e3a03b012b5899bf401154ed409bf039b5a1bbdc1739ac5cf8c174e
+    Gas used: 31717
+
+    Transaction: 0x4eda92c4fa23a3333362f30f2b8569f6fd554e432182ffb5dac8f19ff429b2bc
+    Contract created: 0xAbad5B4eF5F2B8224d3606Cb063b64452197B6ed
+    Gas used: 637885
+
+    Block Number: 68055500
+    Block Hash: 0x9c083d29a9ecce6e03d9bcc6b7e77d02036ab6dd115edbd302a1e5be49be6ed5
+    Block Time: "Sun, 6 Dec 2026 04:56:08 +0000"
+
+eth_getTransactionReceipt
+eth_getBlockByNumber
+eth_chainId
+eth_chainId
+eth_estimateGas
+eth_chainId
+eth_getBlockByNumber
+eth_sendTransaction
+eth_accounts
+
+    Transaction: 0x7514aa085dd07741f81d9234acb3573842a0ea92b77a2add461565622351e8b5
+    Gas used: 46206
+
+    Transaction: 0x5b49f89eae102bf2a7ec7ac53b43665012b509ae25a7bc95b5bf64f3dcbdfc26
+    Gas used: 26893
+
+    Transaction: 0x0673f53bdd4814bf4a6ad14f68077d209ae8281b04e5f33333e4e7d7da8916c8
+    Contract created: 0x8C19BDcC1F1b1A2a54636ef5d34966A5984AE97c
+    Gas used: 1320080
+
+    Block Number: 68055501
+    Block Hash: 0xc15b46b02810277d103a2ba01724355c90fd6c8fca5bf396b607b4a2f6b1dc84
+    Block Time: "Sun, 6 Dec 2026 04:56:09 +0000"
+
+eth_chainId
+eth_getTransactionReceipt
+eth_getBalance
+eth_getBlockByNumber
+eth_chainId
+eth_chainId
+eth_estimateGas
+eth_chainId
+eth_getBlockByNumber
+eth_sendTransaction
+eth_accounts
+
+    Transaction: 0xf5820fb6777cac24a784c3b4f074130eea33e3240b7ee600eebe54449af70c41
+    Gas used: 46206
+
+    Transaction: 0x85170bfa0905ffe8d4579d17460d9b5c0b3bd77334dc306644653d45e51fdc05
+    Gas used: 48805
+
+    Transaction: 0x896272081eb864dfc9b05bec84ace2271b7be0593936e0ff50ef2309a998693d
+    Gas used: 139343
+
+    Block Number: 68055502
+    Block Hash: 0xd2768fd17ce437b7f144a34bba65709c225da8df11e2fa9e1d029ee9c2022543
+    Block Time: "Sun, 6 Dec 2026 04:56:09 +0000"
+
+eth_chainId
+eth_getTransactionReceipt
+eth_getBlockByNumber
+eth_getBlockByNumber
+eth_chainId
+eth_chainId
+eth_estimateGas
+eth_chainId
+eth_getBlockByNumber
+eth_sendTransaction
+eth_accounts
+
+    Transaction: 0xf7e142c3f5c16ec0f8c625715c0358c5a4165f745d3b88e47604ad98bc589f8d
+    Gas used: 46206
+
+    Transaction: 0x9db48e8ee94292a46e09383fe46b145a9c457b45bedc66d8c627de6ba1d8eb53
+    Gas used: 31717
+
+    Transaction: 0x22c8ac57b25c2206e558011552adfd114e81adba4bd48b0fee6b76cfb6c67c94
+    Gas used: 195040
+
+    Block Number: 68055503
+    Block Hash: 0x50011553e1aca8e04791ba5bea138e7366cb9f85a798bdfa4e3dc3790d8581aa
+    Block Time: "Sun, 6 Dec 2026 04:56:09 +0000"
+
+eth_chainId
+eth_getTransactionReceipt
+eth_getBlockByNumber
+eth_chainId
+eth_chainId
+eth_estimateGas
+eth_chainId
+eth_getBlockByNumber
+eth_sendTransaction
+eth_accounts
+eth_chainId
+
+    Transaction: 0x8de0aae19e7421467a0735eb0f9078f638b7850a71246fa0fd840c1fe09a48dc
+    Gas used: 46206
+
+    Transaction: 0x3bf35e4c74f26317ec4f35224930d9476c34e10b4f0a0a593a0a40205ee533a3
+    Gas used: 31717
+
+    Transaction: 0x380223047033102167f632a6c815c23e02b1a35e6d6ce6e8457cbcef77cbf80e
+    Gas used: 139343
+
+    Block Number: 68055504
+    Block Hash: 0xa91ba6244247bfbf236a85f6ca28354031259a79be396c60cc71630c1b5c0016
+    Block Time: "Sun, 6 Dec 2026 04:56:09 +0000"
+
+eth_getTransactionReceipt
+eth_getBlockByNumber
+eth_getBlockByNumber
+eth_chainId
+eth_chainId
+eth_estimateGas
+eth_chainId
+eth_getBlockByNumber
+eth_sendTransaction
+eth_accounts
+
+    Transaction: 0x0a43a4afaa36c9d33496b4fcedc643119d0ec6520d71898c022a9b9b256b8324
+    Gas used: 46206
+
+    Transaction: 0xb8593a1cb83b192f3608b273651b81d3b229236be800888df8b6994735fb750b
+    Gas used: 31717
+
+    Transaction: 0x792ca0dfa31f79b06ff633da9ced5418a9a3ece8851377f8b229bd28357150a5
+    Gas used: 195016
+
+    Block Number: 68055505
+    Block Hash: 0x7fb635b965bca4e9ba4cef8e333e3fe9fb7b882b9bb08b8839ca802309a1b6b9
+    Block Time: "Sun, 6 Dec 2026 04:56:09 +0000"
+
+eth_chainId
+eth_getTransactionReceipt
+eth_getBlockByNumber
+eth_chainId
+eth_chainId
+eth_estimateGas
+eth_chainId
+eth_getBlockByNumber
+eth_sendTransaction
+eth_accounts
+
+    Transaction: 0x7244c53e9c8e66b882aac4f0320871d8f635baf27d3987a4a7f801aec0433b39
+    Gas used: 46206
+
+    Transaction: 0xc3354fa40e78dcedb7f30daa879246a06567e5a9b9dd2098d593066f3795ead7
+    Gas used: 26893
+
+    Transaction: 0x80b88c48820ba400ae1b5fa4bbbe7c1d0365d1a7c9864bbaf23153cf30e9a6b7
+    Gas used: 139343
+
+    Block Number: 68055506
+    Block Hash: 0x2af309b5b865358c70a53701db64963b508262f0adb93466d39d8394e6033e76
+    Block Time: "Sun, 6 Dec 2026 04:56:10 +0000"
+
+eth_chainId
+eth_getTransactionReceipt
+eth_getBlockByNumber
+eth_getBlockByNumber
+eth_chainId
+eth_chainId
+eth_estimateGas
+eth_chainId
+eth_getBlockByNumber
+eth_sendTransaction
+eth_accounts
+
+    Transaction: 0x413f423e46b42da00232c6215f5db41ee3b18a1aa004045d9829815283b563e3
+    Gas used: 46206
+
+    Transaction: 0xc12c36f9cf86e43456e162afe772f8175e653a044506e3eca7b2cdec5cdd6e2e
+    Gas used: 48805
+
+    Transaction: 0x14ccab33cb8155163063d373c611433f1d9a98bb660c4b2939022e41a57cca18
+    Gas used: 195040
+
+    Block Number: 68055507
+    Block Hash: 0xa2f7538d7e60b836b105513ae42f88f3c4a563e41f4fb1868775554e64788dd4
+    Block Time: "Sun, 6 Dec 2026 04:56:10 +0000"
+
+eth_chainId
+eth_getTransactionReceipt
+eth_getBlockByNumber
+eth_chainId
+eth_chainId
+eth_estimateGas
+eth_chainId
+eth_getBlockByNumber
+eth_sendTransaction
+eth_accounts
+
+    Transaction: 0xfd639971007c1cf178a19c25c03cc569ca4c6e23337acc92482051ac2ed1d3fb
+    Gas used: 46206
+
+    Transaction: 0x24529b10539573dbc8e086bd8b5c36d60622465503f0e988243cfb53483d4228
+    Gas used: 31717
+
+    Transaction: 0x7aea78870653f5c3265f8830ab9a0f977ca9820021d89fce26090017fb1aeca3
+    Gas used: 139343
+
+    Block Number: 68055508
+    Block Hash: 0xbbf7d9f49da6826df58029e62dd418b8bd71117d2b0030a50de23796f560b2ab
+    Block Time: "Sun, 6 Dec 2026 04:56:10 +0000"
+
+eth_chainId
+eth_getTransactionReceipt
+eth_getBlockByNumber
+eth_getBlockByNumber
+eth_chainId
+eth_chainId
+eth_estimateGas
+eth_chainId
+eth_getBlockByNumber
+eth_sendTransaction
+eth_accounts
+
+    Transaction: 0xcde27469a034b982d32dfcf2d8c608fe166dcf0d966a35c7bb3360e667858c04
+    Gas used: 46206
+
+    Transaction: 0x5da13dc7d5f7a59995cec53e834d3cbd40fdfc551d2747e6f6c72bcf929d9510
+    Gas used: 31717
+
+    Transaction: 0x3787a48c469d3eee5eb62e6a3ee812763bd8dfd02e29e3be8bb2b35b9e9fdf42
+    Gas used: 195040
+
+    Block Number: 68055509
+    Block Hash: 0xd99c28f7d5f5bc314b0e639ed9235ecd639de3828705a11b23cfa7937ffd5deb
+    Block Time: "Sun, 6 Dec 2026 04:56:10 +0000"
+
+eth_chainId
+eth_getTransactionReceipt
+eth_getBlockByNumber
+eth_chainId
+eth_chainId
+eth_estimateGas
+eth_chainId
+eth_getBlockByNumber
+eth_sendTransaction
+eth_accounts
+
+    Transaction: 0xc301be7194b81ba6d58523df38d2eecd08db5ecec855dc56e88f2a196e871af6
+    Gas used: 46206
+
+    Transaction: 0xec99639090d1d5510848a6d727aa4526e2102e729d4ed942f165b4fbfa51e3c5
+    Gas used: 31717
+
+    Transaction: 0x20af718702b375715645abaa9c19f040ff59bfa7d9f8180adee2881bf73f04ac
+    Gas used: 139343
+
+    Block Number: 68055510
+    Block Hash: 0x19af45157447d73d4b4f2a4d239406cf1cb22a700f76f26ac766a83b945d22e5
+    Block Time: "Sun, 6 Dec 2026 04:56:10 +0000"
+
+eth_chainId
+eth_getTransactionReceipt
+eth_getBlockByNumber
+eth_getBlockByNumber
+eth_chainId
+eth_chainId
+eth_estimateGas
+eth_chainId
+eth_getBlockByNumber
+eth_sendTransaction
+eth_accounts
+
+    Transaction: 0x14d3b12762a2c88c97d80a0a3a5e459dd22e4eea0f5829ac82ba9a37a11a014e
+    Gas used: 46206
+
+    Transaction: 0x198485af41fad74865fcf2be8d9ca0499d8f5349354b97b608db7515d22a4446
+    Gas used: 26893
+
+    Transaction: 0x24cc45ebcd255b972f91cc10764671c8f387de67ef34908d13969d67edd23b73
+    Gas used: 195040
+
+    Block Number: 68055511
+    Block Hash: 0x6db322e3148b2d254f3dcec80d1615391571d5bdb58b5328c85086f81e86ac25
+    Block Time: "Sun, 6 Dec 2026 04:56:11 +0000"
+
+eth_chainId
+eth_getTransactionReceipt
+eth_getBlockByNumber
+eth_chainId
+eth_chainId
+eth_estimateGas
+eth_chainId
+eth_getBlockByNumber
+eth_sendTransaction
+eth_accounts
+
+    Transaction: 0x8e13fd0cc2de4dd32dccee21cf58886e3fd3b3b9082e4f7e5803f7101db716f6
+    Gas used: 46206
+
+    Transaction: 0x6990016fb3f064d412185167182a7d6ba9c65fc6e58616cbadd20f4e256db9dc
+    Gas used: 48805
+
+    Transaction: 0x2a22b43514c418acb72c7ec643b9712fdcda7f42b41ea4f602f0a469589c51a8
+    Gas used: 139343
+
+    Block Number: 68055512
+    Block Hash: 0x94f2cec01a530ebf7cf5768c0613a80363495d339a73ed639f5e11249ffc3692
+    Block Time: "Sun, 6 Dec 2026 04:56:11 +0000"
+
+eth_chainId
+eth_getTransactionReceipt
+eth_getBlockByNumber
+eth_getBlockByNumber
+eth_chainId
+eth_chainId
+eth_estimateGas
+eth_chainId
+eth_getBlockByNumber
+eth_sendTransaction
+eth_accounts
+
+    Transaction: 0x4d46e659bd7b901c6a23a678cc6e40825d07da5e42374f5261e0cd45133088ad
+    Gas used: 46206
+
+    Transaction: 0xdf93fd5d34e86e63c3ff673d6e90daaf2189186c8ff93bda8e226b02fcaa8c7c
+    Gas used: 31717
+
+    Transaction: 0x6aab3ad717aae7795eb40258ff4477c30b713123de3dff5e13e687664c51df1a
+    Gas used: 195088
+
+    Block Number: 68055513
+    Block Hash: 0x7ee78d27f894d14e836adea14afc27979828681dd4d2541a8bb7b5f45d9ba6bc
+    Block Time: "Sun, 6 Dec 2026 04:56:11 +0000"
+
+eth_chainId
+eth_getTransactionReceipt
+eth_getBalance
+eth_getBlockByNumber
+eth_chainId
+eth_chainId
+eth_estimateGas
+eth_chainId
+eth_getBlockByNumber
+eth_sendTransaction
+eth_accounts
+
+    Transaction: 0xf0b6d8c83ae46d55559eb1d1707de438df8ddeb0946e353b28f03fdf3d5c54e5
+    Gas used: 46206
+
+    Transaction: 0x5a86cc5895847969fe92d393ad837c1ec860c3c9431f4f574a0982bbaa246547
+    Gas used: 31717
+
+    Transaction: 0x68cc5dde683db735e00599664955615174cca53e201427931e52b89a6a3c7e3d
+    Gas used: 52197
+
+    Block Number: 68055514
+    Block Hash: 0xb2c16fe8dfe002e42dfd96412c7747b6623e96a720b286f839cf957048c1e070
+    Block Time: "Sun, 6 Dec 2026 04:56:11 +0000"
+
+eth_chainId
+eth_getTransactionReceipt
+eth_getBlockByNumber
+eth_chainId
+eth_call
+eth_chainId
+evm_increaseTime
+evm_mine
+
+    Transaction: 0xc826b8b9e9bfb84d0d79b6d8fa9ee0313ba1905be425603edf2469c0dcf22da9
+    Gas used: 46206
+
+    Transaction: 0x6d496b498aa06d54a8a58a6a23a257f0c0ec06f0ec39300d6d6b6806f60c2aac
+    Gas used: 31717
+
+    Block Number: 68055515
+    Block Hash: 0xbbab5f34c4a4450704226216f3f9ead5325bf3007db0ed240ca33a2295a41676
+    Block Time: "Mon, 7 Dec 2026 04:56:12 +0000"
+
+eth_getBlockByNumber
+eth_chainId
+eth_chainId
+eth_estimateGas
+eth_chainId
+eth_getBlockByNumber
+eth_sendTransaction
+eth_accounts
+
+    Transaction: 0xbc6f78df751121adee5ac73ed481bc099dbe4a88a95c5e24a73e31872623394a
+    Gas used: 46206
+
+    Transaction: 0xea404e6518c59b3e074ff638b18b2929b2abecfe119c68e4bcfba524490fc20c
+    Gas used: 26893
+
+    Transaction: 0xce9b982683fc22e70c014d443fd15fd04c07a63f7c0460a4427d748272939a8f
+    Gas used: 50418
+
+    Block Number: 68055516
+    Block Hash: 0xd2db18b3e9380b03139dc9ebff351504b90d8f68a8bc0d4d33882cb53e7a32f5
+    Block Time: "Mon, 7 Dec 2026 04:56:13 +0000"
+
+eth_chainId
+eth_getTransactionReceipt
+eth_getBlockByNumber
+eth_chainId
+eth_call
+eth_chainId
+eth_getBlockByNumber
+eth_chainId
+eth_chainId
+eth_estimateGas
+eth_chainId
+eth_getBlockByNumber
+eth_sendTransaction
+eth_accounts
+
+    Transaction: 0x2006c26826adfa171878a679a862233f11ff3749f28feb5026e6f22cb08267b4
+    Gas used: 46206
+
+    Transaction: 0x83cad6a8092e72f2a8fb26d7263e4c4af5a262d61690498ad3c87602c4a7ef80
+    Gas used: 48805
+
+    Transaction: 0x7a621981deb4711fc3037c5df6a935f1398e7b54ca86823ec6bda57c45dfdec5
+    Gas used: 50418
+
+    Block Number: 68055517
+    Block Hash: 0xe6bd4c7d407bf45083b4ffe6fa5ba524d487ffdb4c60e0576d22153b1657cf95
+    Block Time: "Mon, 7 Dec 2026 04:56:13 +0000"
+
+eth_chainId
+eth_getTransactionReceipt
+eth_getBlockByNumber
+eth_chainId
+eth_call
+eth_chainId
+eth_getBlockByNumber
+eth_chainId
+eth_chainId
+eth_estimateGas
+eth_chainId
+eth_getBlockByNumber
+eth_sendTransaction
+eth_accounts
+
+    Transaction: 0xf1b1bc71ef4388583db793b697b0af712eeade70d7e76af3b7e95660bd31bb75
+    Gas used: 46206
+
+    Transaction: 0xa09eb315ff1120762a2859ef3ec5a3b0dccce68d39bc1367581e3161990e392f
+    Gas used: 31717
+
+    Transaction: 0x8c7bb5a8febf7f9557b7f3e40092b7f16d411b37ca12fa4b23fddcb3bfc8833c
+eth_chainId
+    Gas used: 50418
+
+    Block Number: 68055518
+    Block Hash: 0x79a9aa1713dcd529f141b943ea906694c928cdebc700f67b7fad045d55dc3695
+    Block Time: "Mon, 7 Dec 2026 04:56:13 +0000"
+
+eth_getTransactionReceipt
+eth_getBlockByNumber
+eth_chainId
+eth_call
+eth_chainId
+eth_getBlockByNumber
+eth_chainId
+eth_chainId
+eth_estimateGas
+eth_chainId
+eth_getBlockByNumber
+eth_sendTransaction
+eth_accounts
+
+    Transaction: 0x5d5df14a7cec316718f71e4950fd85b9ab899d5f74ecc4090d0e1a25986fe230
+    Gas used: 46206
+
+    Transaction: 0x3c7c71a66abd9560658a4a10bf0f3d134bcb020c11cb8babc0bdf0a92ad35bf1
+    Gas used: 31717
+
+    Transaction: 0x6fca5be6d2695bfef7f0bc78722c95b27e625f6bc110b2597bbd4746fd9ab47f
+    Gas used: 50418
+
+    Block Number: 68055519
+    Block Hash: 0xb0c67d5915d4c1b6d9d4bd1f8817a99bd0222b952f3f8e5b08b558e136b56aac
+    Block Time: "Mon, 7 Dec 2026 04:56:13 +0000"
+
+eth_chainId
+eth_getTransactionReceipt
+eth_getBlockByNumber
+eth_chainId
+eth_call
+eth_chainId
+eth_getBlockByNumber
+eth_chainId
+eth_chainId
+eth_estimateGas
+eth_chainId
+eth_getBlockByNumber
+eth_sendTransaction
+eth_accounts
+
+    Transaction: 0x914fbe08fc13f1fb015e893fc7f92422c1de7d797054fa6100db2a17829a560d
+    Gas used: 46206
+
+    Transaction: 0x773f889fe052569a3f332f75e3fb1a9d2303c6b799baf2bc49bee59ab522e35c
+    Gas used: 31717
+
+    Transaction: 0x517058b8453b194f8ea2ab613a52e836e205ceee6d34efde5b9e3c97e16b6a03
+    Gas used: 50418
+
+    Block Number: 68055520
+    Block Hash: 0x58e195ae4addbe301bb5b8650f2bd42c81d660ca4d85ee9d7f5be3a7a207fc5f
+    Block Time: "Mon, 7 Dec 2026 04:56:13 +0000"
+
+eth_chainId
+eth_getTransactionReceipt
+eth_getBlockByNumber
+eth_chainId
+eth_call
+eth_chainId
+eth_getBalance

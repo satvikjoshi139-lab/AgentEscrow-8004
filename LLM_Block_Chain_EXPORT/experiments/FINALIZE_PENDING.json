@@ -1,0 +1,97 @@
+{
+  "escrow_address": "0x362A4db0D8a73843CCF1bfc4151cc8F71E119a51",
+  "registry_label": "MOCK REGISTRY ON BASE SEPOLIA",
+  "note": "Finalize requires waiting 24h challenge window; no bounties finalized on live testnet.",
+  "pending": [
+    {
+      "request_hash": "0x4bebbd43acea9326ddf785963236543fd3a6728cfa0fd94a457c57a293686d30",
+      "create_tx": "0xfd1184333c1a391cce0d29cfa2ea5082488e9dde176912a75dbe3971fa0e8362",
+      "create_block_timestamp": 1796530749,
+      "challenge_deadline": 1796617149,
+      "earliest_finalize_ts": 1796617150,
+      "earliest_finalize_utc": "2026-12-07T04:19:10+00:00",
+      "cast_command": "cast send 0x362A4db0D8a73843CCF1bfc4151cc8F71E119a51 \"finalize(bytes32)\" 0x4bebbd43acea9326ddf785963236543fd3a6728cfa0fd94a457c57a293686d30 --rpc-url https://sepolia.base.org"
+    },
+    {
+      "request_hash": "0x463092231d23bbc7618a9c39c3bbfa5feb1b8481b7b059db6f1a59d2b7bf44ee",
+      "create_tx": "0x3ba999b091d9b5b67079ce8728642aced32a26abe5489e7de7f8cbaba83b01dc",
+      "create_block_timestamp": 1796530763,
+      "challenge_deadline": 1796617163,
+      "earliest_finalize_ts": 1796617164,
+      "earliest_finalize_utc": "2026-12-07T04:19:24+00:00",
+      "cast_command": "cast send 0x362A4db0D8a73843CCF1bfc4151cc8F71E119a51 \"finalize(bytes32)\" 0x463092231d23bbc7618a9c39c3bbfa5feb1b8481b7b059db6f1a59d2b7bf44ee --rpc-url https://sepolia.base.org"
+    },
+    {
+      "request_hash": "0xf4121e68b595b592c71a230f77ae1a55979a46752505a262bdb65f4792f65535",
+      "create_tx": "0x697e105c6ab1b51aa9e79318d42c78ea577aa3eed4ceb9dba00469f6c874457d",
+      "create_block_timestamp": 1796530777,
+      "challenge_deadline": 1796617177,
+      "earliest_finalize_ts": 1796617178,
+      "earliest_finalize_utc": "2026-12-07T04:19:38+00:00",
+      "cast_command": "cast send 0x362A4db0D8a73843CCF1bfc4151cc8F71E119a51 \"finalize(bytes32)\" 0xf4121e68b595b592c71a230f77ae1a55979a46752505a262bdb65f4792f65535 --rpc-url https://sepolia.base.org"
+    },
+    {
+      "request_hash": "0x30180c2267b24fc37cec6adff0cc5ac3ddeec48bcb3d03e7a9a02ff2fe2b30ae",
+      "create_tx": "0x89157b518e516f25c3f0554c7aed75dc8bf376edc716adc8768e22650e631c25",
+      "create_block_timestamp": 1796530792,
+      "challenge_deadline": 1796617192,
+      "earliest_finalize_ts": 1796617193,
+      "earliest_finalize_utc": "2026-12-07T04:19:53+00:00",
+      "cast_command": "cast send 0x362A4db0D8a73843CCF1bfc4151cc8F71E119a51 \"finalize(bytes32)\" 0x30180c2267b24fc37cec6adff0cc5ac3ddeec48bcb3d03e7a9a02ff2fe2b30ae --rpc-url https://sepolia.base.org"
+    },
+    {
+      "request_hash": "0x4da1348a4deb09bae22b8ed1ceb74233468f84abb190c7a0a8762a915054b15d",
+      "create_tx": "0xbe757ad92e3584650e3ec499bde8848cf12be81288284e674faedef1bae74409",
+      "create_block_timestamp": 1796530807,
+      "challenge_deadline": 1796617207,
+      "earliest_finalize_ts": 1796617208,
+      "earliest_finalize_utc": "2026-12-07T04:20:08+00:00",
+      "cast_command": "cast send 0x362A4db0D8a73843CCF1bfc4151cc8F71E119a51 \"finalize(bytes32)\" 0x4da1348a4deb09bae22b8ed1ceb74233468f84abb190c7a0a8762a915054b15d --rpc-url https://sepolia.base.org"
+    },
+    {
+      "request_hash": "0x0388ff6772581c7e33f404b060ecff8b91edf7c9a4c616f9cf90fb29be05a18e",
+      "create_tx": "0xf6acbbd2167b80efae336c172c025f4584f8745e11b6db6ef1802dad5819b850",
+      "create_block_timestamp": 1796530821,
+      "challenge_deadline": 1796617221,
+      "earliest_finalize_ts": 1796617222,
+      "earliest_finalize_utc": "2026-12-07T04:20:22+00:00",
+      "cast_command": "cast send 0x362A4db0D8a73843CCF1bfc4151cc8F71E119a51 \"finalize(bytes32)\" 0x0388ff6772581c7e33f404b060ecff8b91edf7c9a4c616f9cf90fb29be05a18e --rpc-url https://sepolia.base.org"
+    },
+    {
+      "request_hash": "0x586cb774380a9ed9f8969dd60d848238d9c69a10244c95c5cb0e5cc623d80b5b",
+      "create_tx": "0x00a5bd04219f0a0467c1a331eb73d052e6bbcd6139c1263a0b126417627fdbb7",
+      "create_block_timestamp": 1796530836,
+      "challenge_deadline": 1796617236,
+      "earliest_finalize_ts": 1796617237,
+      "earliest_finalize_utc": "2026-12-07T04:20:37+00:00",
+      "cast_command": "cast send 0x362A4db0D8a73843CCF1bfc4151cc8F71E119a51 \"finalize(bytes32)\" 0x586cb774380a9ed9f8969dd60d848238d9c69a10244c95c5cb0e5cc623d80b5b --rpc-url https://sepolia.base.org"
+    },
+    {
+      "request_hash": "0x0b10829e8e40552fe315ae10b96492619db02bc9f8658f2a6772b4db54d21aab",
+      "create_tx": "0xf90a3e2de7a5afab7f9640f952a9f4b358970ddf5938741fc743936a80f49eed",
+      "create_block_timestamp": 1796530852,
+      "challenge_deadline": 1796617252,
+      "earliest_finalize_ts": 1796617253,
+      "earliest_finalize_utc": "2026-12-07T04:20:53+00:00",
+      "cast_command": "cast send 0x362A4db0D8a73843CCF1bfc4151cc8F71E119a51 \"finalize(bytes32)\" 0x0b10829e8e40552fe315ae10b96492619db02bc9f8658f2a6772b4db54d21aab --rpc-url https://sepolia.base.org"
+    },
+    {
+      "request_hash": "0x20863e67567e96d472c1a9ea182074f63f4b4411a91feac34ff630dd9fd8ad4f",
+      "create_tx": "0xc872eba4d78f64587f4c222dc8bd6f2a73833fa3261a954cec00eea04f5f614e",
+      "create_block_timestamp": 1796530867,
+      "challenge_deadline": 1796617267,
+      "earliest_finalize_ts": 1796617268,
+      "earliest_finalize_utc": "2026-12-07T04:21:08+00:00",
+      "cast_command": "cast send 0x362A4db0D8a73843CCF1bfc4151cc8F71E119a51 \"finalize(bytes32)\" 0x20863e67567e96d472c1a9ea182074f63f4b4411a91feac34ff630dd9fd8ad4f --rpc-url https://sepolia.base.org"
+    },
+    {
+      "request_hash": "0xa68f3e9ea48c81caf05c193ba56b893a9cfcf262915526c146614e509a90935b",
+      "create_tx": "0xaafbbf241381b230b91039d32162c57359db13db807497ca01ebc5b3a5b4d95a",
+      "create_block_timestamp": 1796530881,
+      "challenge_deadline": 1796617281,
+      "earliest_finalize_ts": 1796617282,
+      "earliest_finalize_utc": "2026-12-07T04:21:22+00:00",
+      "cast_command": "cast send 0x362A4db0D8a73843CCF1bfc4151cc8F71E119a51 \"finalize(bytes32)\" 0xa68f3e9ea48c81caf05c193ba56b893a9cfcf262915526c146614e509a90935b --rpc-url https://sepolia.base.org"
+    }
+  ]
+}

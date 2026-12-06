@@ -1,0 +1,38 @@
+# Dependencies & virtualenvs
+node_modules/
+.venv/
+venv/
+
+# Foundry build & broadcast artifacts
+out/
+cache/
+contracts/broadcast/
+
+# Environment & secrets
+.env
+.env.local
+.env.*.local
+
+# Databases
+*.db
+*.sqlite
+*.sqlite3
+
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Next.js / Frontend
+frontend/.next/
+frontend/out/
+.next/
+
+# Generated experiment & threat-model outputs
+benchmark/results/*.csv
+!benchmark/results/.gitkeep
+threat-model/out/
+
+# OS / Editor
+.DS_Store
+Thumbs.db

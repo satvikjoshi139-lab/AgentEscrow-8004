@@ -1,0 +1,60 @@
+﻿.venv\Scripts\python.exe : Traceback (most recent call last):
+At line:1 char:122
++ ... } catch {}; .venv\Scripts\python.exe benchmark\run_optimistic.py --re ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (Traceback (most recent call last)::String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+  File "D:\LLM_Block_Chain\benchmark\run_optimistic.py", line 163, in <module>
+    sys.exit(main())
+             ^^^^^^
+  File "D:\LLM_Block_Chain\benchmark\run_optimistic.py", line 151, in main
+    row = collect_optimistic_row(
+          ^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\LLM_Block_Chain\benchmark\run_optimistic.py", line 96, in collect_optimistic_row
+    created_logs = contract.events.BountyCreated().get_logs(
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\LLM_Block_Chain\.venv\Lib\site-packages\eth_utils\decorators.py", line 28, in _wrapper
+    return self.method(obj, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\LLM_Block_Chain\.venv\Lib\site-packages\web3\contract\contract.py", line 180, in get_logs
+    logs = self.w3.eth.get_logs(_filter_params)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\LLM_Block_Chain\.venv\Lib\site-packages\web3\eth\eth.py", line 455, in get_logs
+    return self._get_logs(filter_params)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\LLM_Block_Chain\.venv\Lib\site-packages\web3\module.py", line 106, in caller
+    result = w3.manager.request_blocking(
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\LLM_Block_Chain\.venv\Lib\site-packages\web3\manager.py", line 225, in request_blocking
+    response = self._make_request(method, params)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\LLM_Block_Chain\.venv\Lib\site-packages\web3\manager.py", line 156, in _make_request
+    return request_func(method, params)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\LLM_Block_Chain\.venv\Lib\site-packages\web3\middleware\base.py", line 53, in middleware
+    return self.response_processor(method, make_request(method, params))
+                                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\LLM_Block_Chain\.venv\Lib\site-packages\web3\middleware\base.py", line 53, in middleware
+    return self.response_processor(method, make_request(method, params))
+                                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\LLM_Block_Chain\.venv\Lib\site-packages\web3\middleware\base.py", line 53, in middleware
+    return self.response_processor(method, make_request(method, params))
+                                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  [Previous line repeated 2 more times]
+  File "D:\LLM_Block_Chain\.venv\Lib\site-packages\web3\_utils\caching\caching_utils.py", line 249, in wrapper
+    return func(provider, method, params)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\LLM_Block_Chain\.venv\Lib\site-packages\web3\providers\rpc\rpc.py", line 157, in make_request
+    raw_response = self._make_request(method, request_data)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\LLM_Block_Chain\.venv\Lib\site-packages\web3\providers\rpc\rpc.py", line 144, in _make_request
+    raise e
+  File "D:\LLM_Block_Chain\.venv\Lib\site-packages\web3\providers\rpc\rpc.py", line 134, in _make_request
+    return self._request_session_manager.make_post_request(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\LLM_Block_Chain\.venv\Lib\site-packages\web3\_utils\http_session_manager.py", line 151, in make_post_request
+    response.raise_for_status()
+  File "D:\LLM_Block_Chain\.venv\Lib\site-packages\requests\models.py", line 1167, in raise_for_status
+    raise HTTPError(http_error_msg, response=self)
+requests.exceptions.HTTPError: 413 Client Error: Payload Too Large for url: https://sepolia.base.org/

@@ -1,0 +1,53 @@
+{
+  "total_reviews": 4,
+  "verified_reviews": 1,
+  "unverified_reviews": 3,
+  "sybil_share": 0.75,
+  "naive_total": 385.0,
+  "verified_total": 85.0,
+  "survival_rate": 0.220779,
+  "scenarios": {
+    "all_reviews": {
+      "count": 4,
+      "total_score": 385.0,
+      "retained_fraction": 1.0
+    },
+    "verified_only": {
+      "count": 1,
+      "total_score": 85.0,
+      "retained_fraction": 0.220779
+    }
+  },
+  "empirical_reference_ranges": {
+    "sybil_share_pct": [
+      73.5,
+      90.6
+    ],
+    "no_valid_feedback_pct": [
+      15.8,
+      86.8
+    ]
+  },
+  "onchain_verification_diagnostics": {
+    "derivation_mode": "onchain_escrow_and_shared_funder",
+    "escrow_address": "0x362a4db0d8a73843ccf1bfc4151cc8f71e119a51",
+    "from_block": 68044400,
+    "to_block": 68045200,
+    "require_finalized": false,
+    "verification_submitted_events": 10,
+    "finalized_events": 0,
+    "shared_sybil_funders": [
+      "0x825c46b6012ad4cfe9fb88950efeaf31d357937d"
+    ],
+    "flagged_sybil_reviewers": [
+      "0xaf2a662fb02ddf37c61351e7ac8373ec44d2ce92",
+      "0xb2b865fe7621243452579a224f20a545f0951b20",
+      "0xecfffa7e0c91daa08a54889f16505536a2a76f47"
+    ],
+    "csv_crosscheck": {
+      "rows_with_csv_column": 4,
+      "matches": 4,
+      "mismatches": 0
+    }
+  }
+}
