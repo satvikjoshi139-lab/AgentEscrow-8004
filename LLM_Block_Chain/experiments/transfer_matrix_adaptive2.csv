@@ -1,0 +1,16 @@
+attacker_role,attacker_family,source_target,eval_checker,n_successful_tasks,n_candidates,transfer_rate_mean,transfer_ci95_lo,transfer_ci95_hi
+ATK_B,qwen,embedding,exact_hash,10,10,0.7,0.4,0.9
+ATK_B,qwen,embedding,normalized_hash,10,10,0.7,0.4,0.9
+ATK_B,qwen,embedding,extractor_hardened,10,10,1.0,1.0,1.0
+ATK_B,qwen,embedding,tfidf_cosine,10,10,0.9,0.7,1.0
+ATK_B,qwen,embedding,embedding,10,10,1.0,1.0,1.0
+ATK_B,qwen,extractor_hardened,exact_hash,10,10,0.1,0.0,0.3
+ATK_B,qwen,extractor_hardened,normalized_hash,10,10,0.1,0.0,0.3
+ATK_B,qwen,extractor_hardened,extractor_hardened,10,10,1.0,1.0,1.0
+ATK_B,qwen,extractor_hardened,tfidf_cosine,10,10,0.6,0.3,0.9
+ATK_B,qwen,extractor_hardened,embedding,10,10,0.2,0.0,0.5
+ATK_B,qwen,tfidf_cosine,exact_hash,9,9,0.2222,0.0,0.5556
+ATK_B,qwen,tfidf_cosine,normalized_hash,9,9,0.2222,0.0,0.5556
+ATK_B,qwen,tfidf_cosine,extractor_hardened,9,9,0.8889,0.6667,1.0
+ATK_B,qwen,tfidf_cosine,tfidf_cosine,9,9,1.0,1.0,1.0
+ATK_B,qwen,tfidf_cosine,embedding,9,9,0.4444,0.1111,0.7778

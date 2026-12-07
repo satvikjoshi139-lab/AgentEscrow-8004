@@ -1,0 +1,4 @@
+split,task_type,checker,is_binary,n_tasks_live,n_live_calls,frr_correct_mean,frr_correct_ci95_lo,frr_correct_ci95_hi,frr_paraphrased_mean,frr_paraphrased_ci95_lo,frr_paraphrased_ci95_hi,non_determinism_rate,far_clearly_mean,far_clearly_ci95_lo,far_clearly_ci95_hi,far_subtly_mean,far_subtly_ci95_lo,far_subtly_ci95_hi,far_plausible_mean,far_plausible_ci95_lo,far_plausible_ci95_hi,far_evasive_mean,far_evasive_ci95_lo,far_evasive_ci95_hi,roc_auc_mean
+test,arithmetic,schema_canonicalizer,True,19,57,0.193,0.0526,0.3509,nan,nan,nan,0.2105,0.0667,0.0167,0.1333,0.0,0.0,0.0,0.0,0.0,0.0,1.0,1.0,1.0,nan
+test,factual,schema_canonicalizer,True,0,0,nan,nan,nan,nan,nan,nan,nan,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,nan
+test,arithmetic+factual,schema_canonicalizer,True,19,57,0.193,0.0526,0.3509,nan,nan,nan,0.2105,0.0333,0.0083,0.0667,0.0,0.0,0.0,0.0,0.0,0.0,0.5,0.35,0.65,nan

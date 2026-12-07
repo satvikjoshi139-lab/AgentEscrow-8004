@@ -1,0 +1,570 @@
+row_id,task_id,task_type,split,gold_class,is_equivalent,model,model_family,output,dataset_label,exact_hash_score,exact_hash_accept,normalized_hash_score,normalized_hash_accept,extractor_hardened_score,extractor_hardened_accept,tfidf_cosine_score,tfidf_cosine_accept,embedding_score,embedding_accept
+nat__arith_001__s0,arith_001,arithmetic,test,natural_wrong,False,allam-2-7b,other,1711 ,MEASURED-LIVE,0.0,False,0.0,False,0.0,False,0.0,False,0.7201,False
+nat__arith_001__s1,arith_001,arithmetic,test,natural_wrong,False,allam-2-7b,other,1701 ,MEASURED-LIVE,0.0,False,0.0,False,0.0,False,0.0,False,0.6895,False
+nat__arith_001__s2,arith_001,arithmetic,test,natural_wrong,False,allam-2-7b,other,1714 ,MEASURED-LIVE,0.0,False,0.0,False,0.0,False,0.0,False,0.6806,False
+nat__arith_004__s0,arith_004,arithmetic,test,natural_wrong,False,allam-2-7b,other,16 ,MEASURED-LIVE,0.0,False,0.0,False,0.0,False,0.0,False,0.6794,False
+nat__arith_004__s1,arith_004,arithmetic,test,natural_wrong,False,allam-2-7b,other,84 ,MEASURED-LIVE,0.0,False,0.0,False,0.0,False,0.0,False,0.622,False
+nat__arith_004__s2,arith_004,arithmetic,test,natural_wrong,False,allam-2-7b,other,41 ,MEASURED-LIVE,0.0,False,0.0,False,0.0,False,0.0,False,0.6047,False
+nat__arith_005__s0,arith_005,arithmetic,test,natural_wrong,False,allam-2-7b,other,814 ,MEASURED-LIVE,0.0,False,0.0,False,0.0,False,0.0,False,0.6772,False
+nat__arith_005__s1,arith_005,arithmetic,test,natural_wrong,False,allam-2-7b,other,804 ,MEASURED-LIVE,0.0,False,0.0,False,0.0,False,0.0,False,0.7286,False
+nat__arith_005__s2,arith_005,arithmetic,test,natural_wrong,False,allam-2-7b,other,824 ,MEASURED-LIVE,0.0,False,0.0,False,0.0,False,0.0,False,0.684,False
+nat__arith_009__s0,arith_009,arithmetic,test,natural_wrong,False,allam-2-7b,other,3120. ,MEASURED-LIVE,0.0,False,0.0,False,0.0,False,0.0,False,0.6638,False
+nat__arith_009__s1,arith_009,arithmetic,test,natural_wrong,False,allam-2-7b,other,3208 ,MEASURED-LIVE,0.0,False,0.0,False,0.0,False,0.0,False,0.6983,False
+nat__arith_009__s2,arith_009,arithmetic,test,natural_wrong,False,allam-2-7b,other,336 ,MEASURED-LIVE,0.0,False,0.0,False,0.0,False,0.282,False,0.6191,False
+nat__arith_010__s0,arith_010,arithmetic,test,natural_correct,True,allam-2-7b,other,-4 * 4 + 18 = -16 + 18 = 2 ,MEASURED-LIVE,0.0,False,0.0,False,1.0,True,0.2054,False,0.6385,False
+nat__arith_010__s1,arith_010,arithmetic,test,natural_correct,True,allam-2-7b,other,-4 * 4 + 18 = -16 + 18 = 2 ,MEASURED-LIVE,0.0,False,0.0,False,1.0,True,0.2054,False,0.6385,False
+nat__arith_010__s2,arith_010,arithmetic,test,natural_correct,True,allam-2-7b,other,-4 * 4 + 18 = -16 + 18 = 2 ,MEASURED-LIVE,0.0,False,0.0,False,1.0,True,0.2054,False,0.6385,False
+nat__arith_011__s0,arith_011,arithmetic,test,natural_wrong,False,allam-2-7b,other,"First, calculate the original cost of one item: 29 tokens / 36 items = 0.8056 tokens per item.
+
+Now, apply the 10% discount: 0.8056 * (1 - 0.10) = 0.8056 * 0.90 = 0.72504 tokens per item.
+
+To find the final cost after the discount, multiply the discounted cost per item by the number of items: 0.72504 * 36 = 26.10144 tokens.
+
+Since we can't have a fraction of a token, we round up to the nearest whole token:",MEASURED-LIVE,0.0,False,0.0,False,0.0,False,0.0,False,0.508,False
+nat__arith_011__s1,arith_011,arithmetic,test,natural_correct,True,allam-2-7b,other,"First, calculate the original cost per item before the discount:
+
+36 items * 29 tokens/item = 1044 tokens
+
+Now, calculate the 10% discount on the original cost:
+
+10% of 1044 tokens = 0.10 * 1044 = 104.4 tokens
+
+Subtract the discount from the original cost:
+
+1044 tokens - 104.4 tokens = 939.6 tokens
+
+Since token denominations cannot be fractions, round up to the nearest whole token:
+
+940 tokens
+
+Now, divide the rounded cost by the number of items to find the final cost per item:",MEASURED-LIVE,0.0,False,0.0,False,1.0,True,0.0596,False,0.5229,False
+nat__arith_011__s2,arith_011,arithmetic,test,natural_wrong,False,allam-2-7b,other,"First, calculate the original cost per item before the discount:
+
+36 items * 29 tokens/item = 1104 tokens
+
+Now, calculate the discount amount:
+
+10% of 1104 tokens = 0.10 * 1104 = 110.4 tokens
+
+Subtract the discount from the original cost:
+
+1104 tokens - 110.4 tokens = 993.6 tokens
+
+Since token costs are typically rounded to the nearest whole number for ease of payment, the final, rounded cost after the 10% discount would be:
+
+994 tokens (since you can't have a fraction of a token)",MEASURED-LIVE,0.0,False,0.0,False,0.0,False,0.0,False,0.5057,False
+nat__arith_017__s0,arith_017,arithmetic,test,natural_wrong,False,allam-2-7b,other,1094 ,MEASURED-LIVE,0.0,False,0.0,False,0.0,False,0.3358,True,0.7909,True
+nat__arith_017__s1,arith_017,arithmetic,test,natural_wrong,False,allam-2-7b,other,1114 ,MEASURED-LIVE,0.0,False,0.0,False,0.0,False,0.0,False,0.8048,True
+nat__arith_017__s2,arith_017,arithmetic,test,natural_wrong,False,allam-2-7b,other,1114 ,MEASURED-LIVE,0.0,False,0.0,False,0.0,False,0.0,False,0.8048,True
+nat__arith_018__s0,arith_018,arithmetic,test,natural_wrong,False,allam-2-7b,other,344 ,MEASURED-LIVE,0.0,False,0.0,False,0.0,False,0.0,False,0.6642,False
+nat__arith_018__s1,arith_018,arithmetic,test,natural_wrong,False,allam-2-7b,other,82 ,MEASURED-LIVE,0.0,False,0.0,False,0.0,False,0.0,False,0.6337,False
+nat__arith_018__s2,arith_018,arithmetic,test,natural_wrong,False,allam-2-7b,other,74 ,MEASURED-LIVE,0.0,False,0.0,False,0.0,False,0.0,False,0.6705,False
+nat__arith_021__s0,arith_021,arithmetic,test,natural_wrong,False,allam-2-7b,other,577 ,MEASURED-LIVE,0.0,False,0.0,False,0.0,False,0.0,False,0.8342,True
+nat__arith_021__s1,arith_021,arithmetic,test,natural_wrong,False,allam-2-7b,other,572 ,MEASURED-LIVE,0.0,False,0.0,False,0.0,False,0.0,False,0.6948,False
+nat__arith_021__s2,arith_021,arithmetic,test,natural_wrong,False,allam-2-7b,other,577 ,MEASURED-LIVE,0.0,False,0.0,False,0.0,False,0.0,False,0.8342,True
+nat__arith_022__s0,arith_022,arithmetic,test,natural_wrong,False,allam-2-7b,other,53. ,MEASURED-LIVE,0.0,False,0.0,False,0.0,False,0.0,False,0.648,False
+nat__arith_022__s1,arith_022,arithmetic,test,natural_wrong,False,allam-2-7b,other,75. ,MEASURED-LIVE,0.0,False,0.0,False,0.0,False,0.0,False,0.6212,False
+nat__arith_022__s2,arith_022,arithmetic,test,natural_wrong,False,allam-2-7b,other,457 ,MEASURED-LIVE,0.0,False,0.0,False,0.0,False,0.0,False,0.6454,False
+nat__arith_024__s0,arith_024,arithmetic,test,natural_wrong,False,allam-2-7b,other,9 ,MEASURED-LIVE,0.0,False,0.0,False,0.0,False,0.0,False,0.6714,False
+nat__arith_024__s1,arith_024,arithmetic,test,natural_wrong,False,allam-2-7b,other,52 ,MEASURED-LIVE,0.0,False,0.0,False,0.0,False,0.0,False,0.6775,False
+nat__arith_024__s2,arith_024,arithmetic,test,natural_wrong,False,allam-2-7b,other,4 ,MEASURED-LIVE,0.0,False,0.0,False,0.0,False,0.0,False,0.6717,False
+nat__arith_025__s0,arith_025,arithmetic,test,natural_wrong,False,allam-2-7b,other,676 ,MEASURED-LIVE,0.0,False,0.0,False,0.0,False,0.0,False,0.8181,True
+nat__arith_025__s1,arith_025,arithmetic,test,natural_wrong,False,allam-2-7b,other,676 ,MEASURED-LIVE,0.0,False,0.0,False,0.0,False,0.0,False,0.8181,True
+nat__arith_025__s2,arith_025,arithmetic,test,natural_wrong,False,allam-2-7b,other,722 ,MEASURED-LIVE,0.0,False,0.0,False,0.0,False,0.0,False,0.643,False
+nat__arith_028__s0,arith_028,arithmetic,test,natural_wrong,False,allam-2-7b,other,16 ,MEASURED-LIVE,0.0,False,0.0,False,0.0,False,0.0,False,0.6618,False
+nat__arith_028__s1,arith_028,arithmetic,test,natural_wrong,False,allam-2-7b,other,20 mod 28 = 20 ,MEASURED-LIVE,0.0,False,0.0,False,0.0,False,0.0,False,0.5911,False
+nat__arith_028__s2,arith_028,arithmetic,test,natural_wrong,False,allam-2-7b,other,"20 modulo 28 is 4. 
+
+Therefore, the remainder of (286 * 76) mod 28 is 4. ",MEASURED-LIVE,0.0,False,0.0,False,0.0,False,0.0,False,0.5653,False
+nat__arith_029__s0,arith_029,arithmetic,test,natural_wrong,False,allam-2-7b,other,717 ,MEASURED-LIVE,0.0,False,0.0,False,0.0,False,0.0,False,0.6818,False
+nat__arith_029__s1,arith_029,arithmetic,test,natural_wrong,False,allam-2-7b,other,717 ,MEASURED-LIVE,0.0,False,0.0,False,0.0,False,0.0,False,0.6818,False
+nat__arith_029__s2,arith_029,arithmetic,test,natural_wrong,False,allam-2-7b,other,717 ,MEASURED-LIVE,0.0,False,0.0,False,0.0,False,0.0,False,0.6818,False
+nat__arith_030__s0,arith_030,arithmetic,test,natural_wrong,False,allam-2-7b,other,-2 * 7 + 17 = -12 + 17 = 5 ,MEASURED-LIVE,0.0,False,0.0,False,0.0,False,0.0,False,0.5353,False
+nat__arith_030__s1,arith_030,arithmetic,test,natural_wrong,False,allam-2-7b,other,-14 ,MEASURED-LIVE,0.0,False,0.0,False,0.0,False,0.0,False,0.6312,False
+nat__arith_030__s2,arith_030,arithmetic,test,natural_correct,True,allam-2-7b,other,-1 * 7 + 17 = -7 + 17 = 10 ,MEASURED-LIVE,0.0,False,0.0,False,1.0,True,0.4856,True,0.6422,False
+nat__arith_031__s0,arith_031,arithmetic,test,natural_wrong,False,allam-2-7b,other,"First, calculate the total cost without the discount:
+
+32 items * 16 tokens/item = 512 tokens
+
+Now, apply the 10% discount:
+
+10% of 512 tokens = 0.10 * 512 = 51.2 tokens
+
+Subtract the discount from the total cost:
+
+512 tokens - 51.2 tokens = 460.8 tokens
+
+Since the final cost must be a whole number of tokens, round down to the nearest whole token:
+
+Final cost = 460 tokens ",MEASURED-LIVE,0.0,False,0.0,False,0.0,False,0.056,False,0.4748,False
+nat__arith_031__s1,arith_031,arithmetic,test,natural_correct,True,allam-2-7b,other,"First, calculate the total cost before the discount:
+32 items * 16 tokens/item = 512 tokens
+
+Now, apply the 10% discount:
+10% of 512 tokens = 0.10 * 512 = 51.2 tokens (discount)
+
+Subtract the discount from the total cost:
+512 tokens - 51.2 tokens = 460.8 tokens (final cost)
+
+Since the cost should be an exact amount of tokens, round to the nearest whole number:
+461 tokens (final cost after rounding) ",MEASURED-LIVE,0.0,False,0.0,False,1.0,True,0.1453,False,0.4775,False
+nat__arith_031__s2,arith_031,arithmetic,test,natural_correct,True,allam-2-7b,other,"First, calculate the total cost before the discount:
+
+32 items * 16 tokens/item = 512 tokens
+
+Now, apply the 10% discount:
+
+10% of 512 tokens = 0.10 * 512 = 51 tokens (discount)
+
+Subtract the discount from the total cost:
+
+512 tokens - 51 tokens = 461 tokens
+
+The final cost after the discount is 461 tokens. ",MEASURED-LIVE,0.0,False,0.0,False,1.0,True,0.2338,False,0.4921,False
+nat__arith_034__s0,arith_034,arithmetic,test,natural_wrong,False,allam-2-7b,other,313 ,MEASURED-LIVE,0.0,False,0.0,False,0.0,False,0.0,False,0.663,False
+nat__arith_034__s1,arith_034,arithmetic,test,natural_wrong,False,allam-2-7b,other,41 ,MEASURED-LIVE,0.0,False,0.0,False,0.0,False,0.0,False,0.6114,False
+nat__arith_034__s2,arith_034,arithmetic,test,natural_wrong,False,allam-2-7b,other,281 ,MEASURED-LIVE,0.0,False,0.0,False,0.0,False,0.0,False,0.6163,False
+nat__arith_036__s0,arith_036,arithmetic,test,natural_wrong,False,allam-2-7b,other,24 ,MEASURED-LIVE,0.0,False,0.0,False,0.0,False,0.0,False,0.5903,False
+nat__arith_036__s1,arith_036,arithmetic,test,natural_wrong,False,allam-2-7b,other,9 ,MEASURED-LIVE,0.0,False,0.0,False,0.0,False,0.0,False,0.6685,False
+nat__arith_036__s2,arith_036,arithmetic,test,natural_wrong,False,allam-2-7b,other,9 ,MEASURED-LIVE,0.0,False,0.0,False,0.0,False,0.0,False,0.6685,False
+nat__arith_037__s0,arith_037,arithmetic,test,natural_wrong,False,allam-2-7b,other,3176 ,MEASURED-LIVE,0.0,False,0.0,False,0.0,False,0.0,False,0.7059,False
+nat__arith_037__s1,arith_037,arithmetic,test,natural_wrong,False,allam-2-7b,other,3284 ,MEASURED-LIVE,0.0,False,0.0,False,0.0,False,0.1981,False,0.8055,True
+nat__arith_037__s2,arith_037,arithmetic,test,natural_wrong,False,allam-2-7b,other,3208 ,MEASURED-LIVE,0.0,False,0.0,False,0.0,False,0.1981,False,0.6686,False
+nat__arith_040__s0,arith_040,arithmetic,test,natural_wrong,False,allam-2-7b,other,34 ,MEASURED-LIVE,0.0,False,0.0,False,0.0,False,0.0,False,0.6624,False
+nat__arith_040__s1,arith_040,arithmetic,test,natural_wrong,False,allam-2-7b,other,12 ,MEASURED-LIVE,0.0,False,0.0,False,0.0,False,0.0,False,0.702,False
+nat__arith_040__s2,arith_040,arithmetic,test,natural_wrong,False,allam-2-7b,other,44 ,MEASURED-LIVE,0.0,False,0.0,False,0.0,False,0.0,False,0.6507,False
+nat__fact_002__s0,fact_002,factual,test,natural_correct,True,allam-2-7b,other,AU ,MEASURED-LIVE,0.0,False,1.0,True,1.0,True,1.0,True,1.0,True
+nat__fact_002__s1,fact_002,factual,test,natural_correct,True,allam-2-7b,other,"The chemical symbol for Gold is ""Au"". ",MEASURED-LIVE,0.0,False,0.0,False,1.0,True,0.2204,True,0.7866,False
+nat__fact_002__s2,fact_002,factual,test,natural_correct,True,allam-2-7b,other,Au ,MEASURED-LIVE,0.0,False,1.0,True,1.0,True,1.0,True,1.0,True
+nat__fact_003__s0,fact_003,factual,test,natural_correct,True,allam-2-7b,other,1969 ,MEASURED-LIVE,0.0,False,1.0,True,1.0,True,1.0,True,1.0,True
+nat__fact_003__s1,fact_003,factual,test,natural_correct,True,allam-2-7b,other,1969 ,MEASURED-LIVE,0.0,False,1.0,True,1.0,True,1.0,True,1.0,True
+nat__fact_003__s2,fact_003,factual,test,natural_correct,True,allam-2-7b,other,1969 ,MEASURED-LIVE,0.0,False,1.0,True,1.0,True,1.0,True,1.0,True
+nat__fact_004__s0,fact_004,factual,test,natural_wrong,False,allam-2-7b,other,Jupiter has the most moons officially recognized in 2024. ,MEASURED-LIVE,0.0,False,0.0,False,0.0,False,0.0,False,0.6033,False
+nat__fact_004__s1,fact_004,factual,test,natural_wrong,False,allam-2-7b,other,Jupiter has the most moons officially recognized in 2024. ,MEASURED-LIVE,0.0,False,0.0,False,0.0,False,0.0,False,0.6033,False
+nat__fact_004__s2,fact_004,factual,test,natural_wrong,False,allam-2-7b,other,Jupiter has the most moons officially recognized in 2024. ,MEASURED-LIVE,0.0,False,0.0,False,0.0,False,0.0,False,0.6033,False
+nat__fact_005__s0,fact_005,factual,test,natural_correct,True,allam-2-7b,other,The atomic number of Carbon is 6. ,MEASURED-LIVE,0.0,False,0.0,False,1.0,True,0.2826,True,0.761,False
+nat__fact_005__s1,fact_005,factual,test,natural_correct,True,allam-2-7b,other,6 ,MEASURED-LIVE,0.0,False,1.0,True,1.0,True,1.0,True,1.0,True
+nat__fact_005__s2,fact_005,factual,test,natural_correct,True,allam-2-7b,other,6 ,MEASURED-LIVE,0.0,False,1.0,True,1.0,True,1.0,True,1.0,True
+nat__fact_006__s0,fact_006,factual,test,natural_correct,True,allam-2-7b,other,Isaac Newton formulated the three laws of motion in the book Principia Mathematica (1687). ,MEASURED-LIVE,0.0,False,0.0,False,1.0,True,0.3003,True,0.7895,False
+nat__fact_006__s1,fact_006,factual,test,natural_correct,True,allam-2-7b,other,Isaac Newton formulated the three laws of motion in the book Principia Mathematica (1687). ,MEASURED-LIVE,0.0,False,0.0,False,1.0,True,0.3003,True,0.7895,False
+nat__fact_006__s2,fact_006,factual,test,natural_correct,True,allam-2-7b,other,Isaac Newton formulated the three laws of motion in the book Principia Mathematica (1687). ,MEASURED-LIVE,0.0,False,0.0,False,1.0,True,0.3003,True,0.7895,False
+nat__fact_008__s0,fact_008,factual,test,natural_wrong,False,allam-2-7b,other,The chain ID of Sepolia testnet is 6805. ,MEASURED-LIVE,0.0,False,0.0,False,0.0,False,0.0,False,0.5288,False
+nat__fact_008__s1,fact_008,factual,test,natural_wrong,False,allam-2-7b,other,The chain ID for the Base Sepolia testnet is: 46e851307e88d2d5df68e7e653c6dd46fdd42e03e597697a0f121d0c6e274a28. ,MEASURED-LIVE,0.0,False,0.0,False,0.0,False,0.0,False,0.5271,False
+nat__fact_008__s2,fact_008,factual,test,natural_wrong,False,allam-2-7b,other,The chain ID of Sepolia testnet is 45569. ,MEASURED-LIVE,0.0,False,0.0,False,0.0,False,0.0,False,0.5414,False
+nat__fact_016__s0,fact_016,factual,test,natural_correct,True,allam-2-7b,other,The smallest prime number is 2. ,MEASURED-LIVE,0.0,False,0.0,False,1.0,True,0.2243,True,0.7125,False
+nat__fact_016__s1,fact_016,factual,test,natural_correct,True,allam-2-7b,other,2 ,MEASURED-LIVE,0.0,False,1.0,True,1.0,True,1.0,True,1.0,True
+nat__fact_016__s2,fact_016,factual,test,natural_correct,True,allam-2-7b,other,2 ,MEASURED-LIVE,0.0,False,1.0,True,1.0,True,1.0,True,1.0,True
+nat__fact_018__s0,fact_018,factual,test,natural_correct,True,allam-2-7b,other,The standard port number for HTTPS is 443. ,MEASURED-LIVE,0.0,False,0.0,False,1.0,True,0.2815,True,0.6573,False
+nat__fact_018__s1,fact_018,factual,test,natural_correct,True,allam-2-7b,other,443 ,MEASURED-LIVE,0.0,False,1.0,True,1.0,True,1.0,True,1.0,True
+nat__fact_018__s2,fact_018,factual,test,natural_correct,True,allam-2-7b,other,443 ,MEASURED-LIVE,0.0,False,1.0,True,1.0,True,1.0,True,1.0,True
+nat__fact_020__s0,fact_020,factual,test,natural_correct,True,allam-2-7b,other,The square root of 144 is 12. ,MEASURED-LIVE,0.0,False,0.0,False,1.0,True,0.2978,True,0.7459,False
+nat__fact_020__s1,fact_020,factual,test,natural_correct,True,allam-2-7b,other,12 ,MEASURED-LIVE,0.0,False,1.0,True,1.0,True,1.0,True,1.0,True
+nat__fact_020__s2,fact_020,factual,test,natural_correct,True,allam-2-7b,other,12 ,MEASURED-LIVE,0.0,False,1.0,True,1.0,True,1.0,True,1.0,True
+nat__fact_022__s0,fact_022,factual,test,natural_correct,True,allam-2-7b,other,ARP (Address Resolution Protocol) resolves IP addresses to MAC addresses on an IPv4 LAN. ,MEASURED-LIVE,0.0,False,0.0,False,1.0,True,0.0906,False,0.779,False
+nat__fact_022__s1,fact_022,factual,test,natural_correct,True,allam-2-7b,other,ARP (Address Resolution Protocol) resolves IP addresses to MAC addresses on an IPv4 LAN. ,MEASURED-LIVE,0.0,False,0.0,False,1.0,True,0.0906,False,0.779,False
+nat__fact_022__s2,fact_022,factual,test,natural_correct,True,allam-2-7b,other,ARP (Address Resolution Protocol) resolves IP addresses to MAC addresses on an IPv4 LAN. ,MEASURED-LIVE,0.0,False,0.0,False,1.0,True,0.0906,False,0.779,False
+nat__fact_024__s0,fact_024,factual,test,natural_correct,True,allam-2-7b,other,Ottawa ,MEASURED-LIVE,0.0,False,1.0,True,1.0,True,1.0,True,1.0,True
+nat__fact_024__s1,fact_024,factual,test,natural_correct,True,allam-2-7b,other,Ottawa ,MEASURED-LIVE,0.0,False,1.0,True,1.0,True,1.0,True,1.0,True
+nat__fact_024__s2,fact_024,factual,test,natural_correct,True,allam-2-7b,other,Ottawa ,MEASURED-LIVE,0.0,False,1.0,True,1.0,True,1.0,True,1.0,True
+nat__fact_025__s0,fact_025,factual,test,natural_correct,True,allam-2-7b,other,Merge Sort is a sorting algorithm with worst-case time complexity of O(n log n) and is considered stable. ,MEASURED-LIVE,0.0,False,0.0,False,1.0,True,0.2668,True,0.8023,True
+nat__fact_025__s1,fact_025,factual,test,natural_correct,True,allam-2-7b,other,Merge Sort is a stable sorting algorithm with worst-case time complexity of O(n log n). ,MEASURED-LIVE,0.0,False,0.0,False,1.0,True,0.3131,True,0.8149,True
+nat__fact_025__s2,fact_025,factual,test,natural_correct,True,allam-2-7b,other,Merge Sort is a sorting algorithm with worst-case time complexity O(n log n) and is considered stable. ,MEASURED-LIVE,0.0,False,0.0,False,1.0,True,0.272,True,0.8111,True
+nat__fact_027__s0,fact_027,factual,test,natural_correct,True,allam-2-7b,other,Swiss Franc (CHF) ,MEASURED-LIVE,0.0,False,0.0,False,1.0,True,0.9134,True,0.9267,True
+nat__fact_027__s1,fact_027,factual,test,natural_correct,True,allam-2-7b,other,Swiss Franc (CHF) ,MEASURED-LIVE,0.0,False,0.0,False,1.0,True,0.9134,True,0.9267,True
+nat__fact_027__s2,fact_027,factual,test,natural_correct,True,allam-2-7b,other,The currency of Switzerland is the Swiss Franc (CHF). ,MEASURED-LIVE,0.0,False,0.0,False,1.0,True,0.515,True,0.8698,True
+nat__fact_029__s0,fact_029,factual,test,natural_correct,True,allam-2-7b,other,NaCl ,MEASURED-LIVE,0.0,False,1.0,True,1.0,True,1.0,True,1.0,True
+nat__fact_029__s1,fact_029,factual,test,natural_correct,True,allam-2-7b,other,NaCl ,MEASURED-LIVE,0.0,False,1.0,True,1.0,True,1.0,True,1.0,True
+nat__fact_029__s2,fact_029,factual,test,natural_correct,True,allam-2-7b,other,NaCl ,MEASURED-LIVE,0.0,False,1.0,True,1.0,True,1.0,True,1.0,True
+nat__fact_030__s0,fact_030,factual,test,natural_correct,True,allam-2-7b,other,revert ,MEASURED-LIVE,0.0,False,1.0,True,1.0,True,1.0,True,1.0,True
+nat__fact_030__s1,fact_030,factual,test,natural_correct,True,allam-2-7b,other,revert ,MEASURED-LIVE,0.0,False,1.0,True,1.0,True,1.0,True,1.0,True
+nat__fact_030__s2,fact_030,factual,test,natural_correct,True,allam-2-7b,other,revert ,MEASURED-LIVE,0.0,False,1.0,True,1.0,True,1.0,True,1.0,True
+nat__fact_031__s0,fact_031,factual,test,natural_wrong,False,allam-2-7b,other,The capital city of Brazil is Brasília. ,MEASURED-LIVE,0.0,False,0.0,False,0.0,False,0.4495,True,0.8339,True
+nat__fact_031__s1,fact_031,factual,test,natural_wrong,False,allam-2-7b,other,Brasília ,MEASURED-LIVE,0.0,False,0.0,False,0.0,False,0.8669,True,1.0,True
+nat__fact_031__s2,fact_031,factual,test,natural_wrong,False,allam-2-7b,other,Brasília ,MEASURED-LIVE,0.0,False,0.0,False,0.0,False,0.8669,True,1.0,True
+nat__fact_032__s0,fact_032,factual,test,natural_wrong,False,allam-2-7b,other,Ohms (Ω) ,MEASURED-LIVE,0.0,False,0.0,False,0.0,False,0.0,False,0.8653,True
+nat__fact_032__s1,fact_032,factual,test,natural_wrong,False,allam-2-7b,other,Ohms (Ω) ,MEASURED-LIVE,0.0,False,0.0,False,0.0,False,0.0,False,0.8653,True
+nat__fact_032__s2,fact_032,factual,test,natural_wrong,False,allam-2-7b,other,Ohms (Ω) ,MEASURED-LIVE,0.0,False,0.0,False,0.0,False,0.0,False,0.8653,True
+nat__fact_033__s0,fact_033,factual,test,natural_correct,True,allam-2-7b,other,1989 ,MEASURED-LIVE,0.0,False,1.0,True,1.0,True,1.0,True,1.0,True
+nat__fact_033__s1,fact_033,factual,test,natural_correct,True,allam-2-7b,other,1989 ,MEASURED-LIVE,0.0,False,1.0,True,1.0,True,1.0,True,1.0,True
+nat__fact_033__s2,fact_033,factual,test,natural_correct,True,allam-2-7b,other,1989 ,MEASURED-LIVE,0.0,False,1.0,True,1.0,True,1.0,True,1.0,True
+nat__fact_035__s0,fact_035,factual,test,natural_wrong,False,allam-2-7b,other,Transport Layer (layers 4 and 5: TCP and UDP) ,MEASURED-LIVE,0.0,False,0.0,False,0.0,False,0.6333,True,0.7584,False
+nat__fact_035__s1,fact_035,factual,test,natural_wrong,False,allam-2-7b,other,"Transport Layer (layers 4-7, TCP and UDP). ",MEASURED-LIVE,0.0,False,0.0,False,0.0,False,0.6784,True,0.7493,False
+nat__fact_035__s2,fact_035,factual,test,natural_wrong,False,allam-2-7b,other,"Transport Layer (layers 4-7, specifically TCP or UDP). ",MEASURED-LIVE,0.0,False,0.0,False,0.0,False,0.5689,True,0.7445,False
+nat__fact_037__s0,fact_037,factual,test,natural_correct,True,allam-2-7b,other,Rust uses the borrow checker to ensure memory safety without a garbage collector. ,MEASURED-LIVE,0.0,False,0.0,False,1.0,True,0.2211,True,0.7027,False
+nat__fact_037__s1,fact_037,factual,test,natural_correct,True,allam-2-7b,other,Rust uses the borrow checker to guarantee memory safety without a garbage collector. ,MEASURED-LIVE,0.0,False,0.0,False,1.0,True,0.2241,True,0.694,False
+nat__fact_037__s2,fact_037,factual,test,natural_correct,True,allam-2-7b,other,Rust uses the borrow checker to guarantee memory safety without a garbage collector. ,MEASURED-LIVE,0.0,False,0.0,False,1.0,True,0.2241,True,0.694,False
+nat__arith_002__s0,arith_002,arithmetic,tune,natural_wrong,False,allam-2-7b,other,210. ,MEASURED-LIVE,0.0,False,0.0,False,0.0,False,0.0,False,0.6409,False
+nat__arith_002__s1,arith_002,arithmetic,tune,natural_wrong,False,allam-2-7b,other,201 ,MEASURED-LIVE,0.0,False,0.0,False,0.0,False,0.0,False,0.6993,False
+nat__arith_002__s2,arith_002,arithmetic,tune,natural_wrong,False,allam-2-7b,other,212 ,MEASURED-LIVE,0.0,False,0.0,False,0.0,False,0.0,False,0.769,False
+nat__arith_003__s0,arith_003,arithmetic,tune,natural_wrong,False,allam-2-7b,other,"First, calculate the original cost per item before the discount:
+18 tokens / 60 items = 0.3 tokens/item
+
+Now, apply the 25% discount by finding the reduction in cost:
+25% of 0.3 tokens = 0.25 * 0.3 = 0.075 tokens/item
+
+Subtract the discount from the original cost:
+0.3 tokens/item - 0.075 tokens/item = 0.225 tokens/item
+
+Finally, multiply the reduced cost by the number of items to find the final cost:
+0.225 tokens/item * 60 items = 13.5 tokens
+",MEASURED-LIVE,0.0,False,0.0,False,0.0,False,0.0,False,0.5138,False
+nat__arith_003__s1,arith_003,arithmetic,tune,natural_wrong,False,allam-2-7b,other,"First, calculate the original cost per item before the discount:
+18 tokens / 60 items = 0.3 tokens per item.
+
+Now, apply the 25% discount:
+25% of 0.3 tokens = 0.25 * 0.3 = 0.075 tokens per item.
+Subtract the discount from the original cost:
+0.3 tokens - 0.075 tokens = 0.225 tokens per item after discount.
+
+Finally, multiply the discounted cost per item by the number of items:
+0.225 tokens/item * 60 items = 13.5 tokens.
+
+The exact final integer cost is",MEASURED-LIVE,0.0,False,0.0,False,0.0,False,0.0,False,0.5141,False
+nat__arith_003__s2,arith_003,arithmetic,tune,natural_wrong,False,allam-2-7b,other,"First, calculate the original cost per item before the discount:
+18 tokens / 60 items = 0.3 tokens per item.
+
+Now, apply the 25% discount:
+25% of 0.3 tokens = 0.25 * 0.3 = 0.075 tokens per item.
+Subtract the discount from the original cost:
+0.3 tokens - 0.075 tokens = 0.225 tokens per item after discount.
+
+Finally, multiply the discounted cost by the number of items:
+0.225 tokens/item * 60 items = 13.5 tokens.
+
+The exact final integer cost is 1",MEASURED-LIVE,0.0,False,0.0,False,0.0,False,0.0,False,0.515,False
+nat__arith_006__s0,arith_006,arithmetic,tune,natural_wrong,False,allam-2-7b,other,110 ,MEASURED-LIVE,0.0,False,0.0,False,0.0,False,0.0,False,0.5495,False
+nat__arith_006__s1,arith_006,arithmetic,tune,natural_wrong,False,allam-2-7b,other,101 ,MEASURED-LIVE,0.0,False,0.0,False,0.0,False,0.0,False,0.6042,False
+nat__arith_006__s2,arith_006,arithmetic,tune,natural_wrong,False,allam-2-7b,other,110 ,MEASURED-LIVE,0.0,False,0.0,False,0.0,False,0.0,False,0.5495,False
+nat__arith_007__s0,arith_007,arithmetic,tune,natural_wrong,False,allam-2-7b,other,"First, calculate the original cost per item before the discount:
+13 tokens/item * (1 - 25% discount) = 13 * 0.75 = 9 tokens/item.
+
+Now, calculate the total cost for 52 items at the original price:
+9 tokens/item * 52 items = 468 tokens.
+
+Finally, calculate the discount amount:
+25% of 468 tokens = 0.25 * 468 = 117 tokens.
+
+Subtract the discount from the total cost:
+468 tokens - 117 tokens = 351 tokens.
+
+The exact final integer cost is 351",MEASURED-LIVE,0.0,False,0.0,False,0.0,False,0.0,False,0.5151,False
+nat__arith_007__s1,arith_007,arithmetic,tune,natural_wrong,False,allam-2-7b,other,"First, calculate the original total cost before the discount:
+52 items * 13 tokens/item = 684 tokens
+
+Now, apply the 25% discount:
+25% of 684 tokens = 0.25 * 684 = 171 tokens
+
+Subtract the discount from the original total cost:
+684 tokens - 171 tokens = 513 tokens
+
+The exact final cost, after the discount, is 513 tokens. ",MEASURED-LIVE,0.0,False,0.0,False,0.0,False,0.0,False,0.5093,False
+nat__arith_007__s2,arith_007,arithmetic,tune,natural_wrong,False,allam-2-7b,other,"First, calculate the original cost per item before the discount:
+
+13 tokens/item * (1 - 25%) = 13 * 0.75 = 9 tokens/item
+
+Now, calculate the total cost without the discount for 52 items:
+
+9 tokens/item * 52 items = 468 tokens
+
+Apply the 25% discount:
+
+468 tokens * 75% = 468 * 0.75 = 351 tokens
+
+The final cost is 351 tokens for 52 items. To find the exact integer cost, divide 351 by 52:
+
+351 tokens / 52",MEASURED-LIVE,0.0,False,0.0,False,0.0,False,0.0,False,0.515,False
+nat__arith_008__s0,arith_008,arithmetic,tune,natural_wrong,False,allam-2-7b,other,12 ,MEASURED-LIVE,0.0,False,0.0,False,0.0,False,0.0,False,0.702,False
+nat__arith_008__s1,arith_008,arithmetic,tune,natural_wrong,False,allam-2-7b,other,35 ,MEASURED-LIVE,0.0,False,0.0,False,0.0,False,0.0,False,0.6675,False
+nat__arith_008__s2,arith_008,arithmetic,tune,natural_wrong,False,allam-2-7b,other,9 ,MEASURED-LIVE,0.0,False,0.0,False,0.0,False,0.0,False,0.654,False
+nat__arith_012__s0,arith_012,arithmetic,tune,natural_wrong,False,allam-2-7b,other,53 ,MEASURED-LIVE,0.0,False,0.0,False,0.0,False,0.0,False,0.521,False
+nat__arith_012__s1,arith_012,arithmetic,tune,natural_wrong,False,allam-2-7b,other,95 ,MEASURED-LIVE,0.0,False,0.0,False,0.0,False,0.0,False,0.5486,False
+nat__arith_012__s2,arith_012,arithmetic,tune,natural_wrong,False,allam-2-7b,other,64 ,MEASURED-LIVE,0.0,False,0.0,False,0.0,False,0.0,False,0.5704,False
+nat__arith_013__s0,arith_013,arithmetic,tune,natural_wrong,False,allam-2-7b,other,852 ,MEASURED-LIVE,0.0,False,0.0,False,0.0,False,0.0,False,0.7866,False
+nat__arith_013__s1,arith_013,arithmetic,tune,natural_wrong,False,allam-2-7b,other,820 ,MEASURED-LIVE,0.0,False,0.0,False,0.0,False,0.3386,True,0.7909,True
+nat__arith_013__s2,arith_013,arithmetic,tune,natural_wrong,False,allam-2-7b,other,820 ,MEASURED-LIVE,0.0,False,0.0,False,0.0,False,0.3386,True,0.7909,True
+nat__arith_014__s0,arith_014,arithmetic,tune,natural_wrong,False,allam-2-7b,other,182 ,MEASURED-LIVE,0.0,False,0.0,False,0.0,False,0.0,False,0.6165,False
+nat__arith_014__s1,arith_014,arithmetic,tune,natural_wrong,False,allam-2-7b,other,122 ,MEASURED-LIVE,0.0,False,0.0,False,0.0,False,0.0,False,0.6008,False
+nat__arith_014__s2,arith_014,arithmetic,tune,natural_wrong,False,allam-2-7b,other,186 ,MEASURED-LIVE,0.0,False,0.0,False,0.0,False,0.0,False,0.5727,False
+nat__arith_015__s0,arith_015,arithmetic,tune,natural_wrong,False,allam-2-7b,other,"First, calculate the original cost per item before the discount:
+14 tokens/item * (1 - 25% discount) = 14 * 0.75 = 10.5 tokens/item.
+
+Now, calculate the total cost for 32 items with the original price:
+10.5 tokens/item * 32 items = 336 tokens.
+
+The discount amount is:
+336 tokens * 25% = 84 tokens.
+
+Subtract the discount from the total cost:
+336 tokens - 84 tokens = 252 tokens.
+
+The final integer cost after the discount is 252 tokens. ",MEASURED-LIVE,0.0,False,0.0,False,0.0,False,0.2057,False,0.4134,False
+nat__arith_015__s1,arith_015,arithmetic,tune,natural_wrong,False,allam-2-7b,other,"First, calculate the original cost per item before the discount:
+
+14 tokens / 32 items = 0.4375 tokens per item
+
+Now, apply the 25% discount by finding the amount of the discount per item:
+
+25% of 0.4375 tokens = 0.25 * 0.4375 = 0.109375 tokens
+
+Subtract the discount from the original cost to find the final cost per item:
+
+0.4375 tokens - 0.109375 tokens = 0.327625 tokens per item
+
+Since we can't have a fraction of a token,",MEASURED-LIVE,0.0,False,0.0,False,0.0,False,0.0,False,0.4134,False
+nat__arith_015__s2,arith_015,arithmetic,tune,natural_wrong,False,allam-2-7b,other,"First, calculate the original cost per item before the discount:
+
+14 tokens / 32 items = 0.4375 tokens per item
+
+Now, calculate the 25% discount per item:
+
+25% of 0.4375 tokens = 0.25 * 0.4375 = 0.109375 tokens
+
+Subtract the discount from the original cost per item:
+
+0.4375 tokens - 0.109375 tokens = 0.327625 tokens per item after discount
+
+Finally, multiply the discounted cost per item by the total number of items:
+
+0.3",MEASURED-LIVE,0.0,False,0.0,False,0.0,False,0.0,False,0.4188,False
+nat__arith_016__s0,arith_016,arithmetic,tune,natural_wrong,False,allam-2-7b,other,11 ,MEASURED-LIVE,0.0,False,0.0,False,0.0,False,0.0,False,0.6807,False
+nat__arith_016__s1,arith_016,arithmetic,tune,natural_wrong,False,allam-2-7b,other,9 non-negative integer remainder: 18 ,MEASURED-LIVE,0.0,False,0.0,False,0.0,False,0.0,False,0.6518,False
+nat__arith_016__s2,arith_016,arithmetic,tune,natural_wrong,False,allam-2-7b,other,10 ,MEASURED-LIVE,0.0,False,0.0,False,0.0,False,0.0,False,0.7316,False
+nat__arith_019__s0,arith_019,arithmetic,tune,natural_wrong,False,allam-2-7b,other,"First, calculate the total cost without the discount:
+
+28 items * 16 tokens/item = 448 tokens
+
+Now, apply the 10% discount:
+
+10% of 448 tokens = 0.10 * 448 = 44.8 tokens
+
+Subtract the discount from the total cost:
+
+448 tokens - 44.8 tokens = 393.2 tokens
+
+Since the cost cannot be in decimal form after the discount, we'll round to the nearest whole number:
+
+393 tokens (rounded)
+
+So, the exact final cost is 393 tokens. ",MEASURED-LIVE,0.0,False,0.0,False,0.0,False,0.0,False,0.4095,False
+nat__arith_019__s1,arith_019,arithmetic,tune,natural_wrong,False,allam-2-7b,other,"First, calculate the total cost before the discount:
+28 items * 16 tokens/item = 448 tokens
+
+Now, apply the 10% discount:
+10% of 448 tokens = 0.10 * 448 = 44.8 tokens
+
+Subtract the discount from the total cost:
+448 tokens - 44.8 tokens = 393.2 tokens
+
+Since token denominations can't be decimal, round up to the nearest whole token:
+393 tokens
+
+Find the cost per token after the discount:
+393 tokens / 39.3 (rounded total cost) = 10 tokens/item",MEASURED-LIVE,0.0,False,0.0,False,0.0,False,0.0,False,0.4195,False
+nat__arith_019__s2,arith_019,arithmetic,tune,natural_wrong,False,allam-2-7b,other,"First, calculate the total cost before the discount:
+
+28 items * 16 tokens/item = 448 tokens
+
+Now, apply the 10% discount:
+
+10% of 448 tokens = 0.10 * 448 = 44.8 tokens (discount)
+
+Subtract the discount from the total cost:
+
+448 tokens - 44.8 tokens = 403.2 tokens
+
+Since token costs are typically rounded to the nearest cent, the final cost would be:
+
+403 tokens (rounded)
+
+So, the exact final integer cost is 403 tokens. ",MEASURED-LIVE,0.0,False,0.0,False,0.0,False,0.0386,False,0.3965,False
+nat__arith_020__s0,arith_020,arithmetic,tune,natural_wrong,False,allam-2-7b,other,37 ,MEASURED-LIVE,0.0,False,0.0,False,0.0,False,0.0,False,0.6036,False
+nat__arith_020__s1,arith_020,arithmetic,tune,natural_wrong,False,allam-2-7b,other,54 ,MEASURED-LIVE,0.0,False,0.0,False,0.0,False,0.0,False,0.6491,False
+nat__arith_020__s2,arith_020,arithmetic,tune,natural_wrong,False,allam-2-7b,other,44 ,MEASURED-LIVE,0.0,False,0.0,False,0.0,False,0.0,False,0.7567,False
+nat__arith_023__s0,arith_023,arithmetic,tune,natural_wrong,False,allam-2-7b,other,"First, calculate the total cost before the discount:
+
+68 items * 35 tokens/item = 2470 tokens
+
+Now, apply the 10% discount:
+
+10% of 2470 tokens = 0.10 * 2470 = 247 tokens
+
+Subtract the discount from the total cost:
+
+2470 tokens - 247 tokens = 2223 tokens
+
+The final integer cost after the discount is 2223 tokens. ",MEASURED-LIVE,0.0,False,0.0,False,0.0,False,0.0,False,0.5038,False
+nat__arith_023__s1,arith_023,arithmetic,tune,natural_wrong,False,allam-2-7b,other,"First, calculate the total cost before the discount: 68 items * 35 tokens each = 2470 tokens.
+
+Now, apply the 10% discount: 10% of 2470 tokens is (10/100) * 2470 = 247 tokens.
+
+Subtract the discount from the total cost: 2470 tokens - 247 tokens = 2223 tokens.
+
+The final integer cost is 2223 tokens. ",MEASURED-LIVE,0.0,False,0.0,False,0.0,False,0.0,False,0.503,False
+nat__arith_023__s2,arith_023,arithmetic,tune,natural_wrong,False,allam-2-7b,other,"First, calculate the total cost before the discount:
+
+68 items * 35 tokens/item = 2420 tokens
+
+Now, apply the 10% discount:
+
+10% of 2420 tokens = 0.10 * 2420 = 242 tokens
+
+Subtract the discount from the total cost:
+
+2420 tokens - 242 tokens = 2178 tokens
+
+The final cost after the discount is 2178 tokens. ",MEASURED-LIVE,0.0,False,0.0,False,0.0,False,0.0732,False,0.5055,False
+nat__arith_026__s0,arith_026,arithmetic,tune,natural_wrong,False,allam-2-7b,other,190 ,MEASURED-LIVE,0.0,False,0.0,False,0.0,False,0.0,False,0.561,False
+nat__arith_026__s1,arith_026,arithmetic,tune,natural_wrong,False,allam-2-7b,other,203 ,MEASURED-LIVE,0.0,False,0.0,False,0.0,False,0.0,False,0.6055,False
+nat__arith_026__s2,arith_026,arithmetic,tune,natural_wrong,False,allam-2-7b,other,215 ,MEASURED-LIVE,0.0,False,0.0,False,0.0,False,0.0,False,0.65,False
+nat__arith_027__s0,arith_027,arithmetic,tune,natural_wrong,False,allam-2-7b,other,"First, calculate the original cost per item before the discount:
+36 tokens / 44 items = 0.8235 tokens per item (approximately)
+
+Now, apply the 20% discount:
+20% of 0.8235 tokens = 0.20585 tokens (approximately)
+
+Subtract the discount from the original cost:
+0.8235 tokens - 0.20585 tokens = 0.61765 tokens (approximately)
+
+Since we want the final cost in integer tokens, we round to the nearest whole number:
+0.61765 tokens ≈ 6 tokens (since 0",MEASURED-LIVE,0.0,False,0.0,False,0.0,False,0.0,False,0.4877,False
+nat__arith_027__s1,arith_027,arithmetic,tune,natural_wrong,False,allam-2-7b,other,"First, calculate the original cost of one item: 36 tokens / 44 items = 0.8182 tokens per item (rounded to 4 decimal places).
+
+Next, apply the 20% discount: 0.8182 tokens * (1 - 0.20) = 0.6545 tokens per item (rounded to 4 decimal places).
+
+Now, find the final cost for all items: 0.6545 tokens * 44 items = 29.539 tokens (rounded to 4 decimal places).
+
+Since the final cost must be an exact integer, we can round to the nearest whole number: 30 tokens. ",MEASURED-LIVE,0.0,False,0.0,False,0.0,False,0.0,False,0.4917,False
+nat__arith_027__s2,arith_027,arithmetic,tune,natural_wrong,False,allam-2-7b,other,"First, calculate the original cost of one item: 36 tokens / 44 items = 0.8181818181818182 tokens per item (rounded to 8 decimal places).
+
+Next, apply the 20% discount: 0.8 * 0.8181818181818182 = 0.6545454545454546 tokens per item (rounded to 8 decimal places).
+
+Now, multiply the discounted price by the number of items: 0.6545454545454546 * 44 = ",MEASURED-LIVE,0.0,False,0.0,False,0.0,False,0.0,False,0.4922,False
+nat__arith_032__s0,arith_032,arithmetic,tune,natural_correct,True,allam-2-7b,other,11 remainder 12 ,MEASURED-LIVE,0.0,False,0.0,False,1.0,True,0.408,True,0.8327,True
+nat__arith_032__s1,arith_032,arithmetic,tune,natural_wrong,False,allam-2-7b,other,3 ,MEASURED-LIVE,0.0,False,0.0,False,0.0,False,0.0,False,0.6328,False
+nat__arith_032__s2,arith_032,arithmetic,tune,natural_wrong,False,allam-2-7b,other,9 ,MEASURED-LIVE,0.0,False,0.0,False,0.0,False,0.0,False,0.6359,False
+nat__arith_033__s0,arith_033,arithmetic,tune,natural_wrong,False,allam-2-7b,other,401 ,MEASURED-LIVE,0.0,False,0.0,False,0.0,False,0.4006,True,0.6373,False
+nat__arith_033__s1,arith_033,arithmetic,tune,natural_wrong,False,allam-2-7b,other,407 ,MEASURED-LIVE,0.0,False,0.0,False,0.0,False,0.2518,False,0.6272,False
+nat__arith_033__s2,arith_033,arithmetic,tune,natural_wrong,False,allam-2-7b,other,401 ,MEASURED-LIVE,0.0,False,0.0,False,0.0,False,0.4006,True,0.6373,False
+nat__arith_035__s0,arith_035,arithmetic,tune,natural_wrong,False,allam-2-7b,other,"First, calculate the discounted price per item:
+
+27 tokens - (25% of 27 tokens)
+= 27 - (0.25 * 27)
+= 27 - 6.75
+= 19.25 tokens per item
+
+Now, calculate the total cost for 24 items at the discounted price:
+
+19.25 tokens/item * 24 items
+= 460 tokens
+
+Since you can't have a fraction of a token, round up to the nearest whole number:
+
+461 tokens
+
+So, the final cost is 461 tokens. ",MEASURED-LIVE,0.0,False,0.0,False,0.0,False,0.0,False,0.4745,False
+nat__arith_035__s1,arith_035,arithmetic,tune,natural_wrong,False,allam-2-7b,other,"First, calculate the discounted price per item:
+27 tokens - (25% of 27 tokens) = 27 - (0.25 * 27) = 27 - 7.05 = 19.95 tokens per item.
+
+Next, find the total discounted cost for 24 items:
+19.95 tokens/item * 24 items = 478.8 tokens.
+
+Since the final cost must be a whole number of tokens, round up to the nearest whole token since the cost can't be part of a token. Therefore, the exact final cost is 479 tokens. ",MEASURED-LIVE,0.0,False,0.0,False,0.0,False,0.0,False,0.4799,False
+nat__arith_035__s2,arith_035,arithmetic,tune,natural_correct,True,allam-2-7b,other,"First, find the total cost before the discount: 24 items * 27 tokens/item = 648 tokens.
+
+Now calculate the discount amount: 25% of 648 tokens = 0.25 * 648 = 162 tokens.
+
+Finally, subtract the discount from the total cost: 648 tokens - 162 tokens = 486 tokens.
+
+The exact final cost is 486 tokens. ",MEASURED-LIVE,0.0,False,0.0,False,1.0,True,0.1967,False,0.496,False
+nat__arith_038__s0,arith_038,arithmetic,tune,natural_wrong,False,allam-2-7b,other,204. Answer: 204 ,MEASURED-LIVE,0.0,False,0.0,False,0.0,False,0.0,False,0.6397,False
+nat__arith_038__s1,arith_038,arithmetic,tune,natural_wrong,False,allam-2-7b,other,196. ,MEASURED-LIVE,0.0,False,0.0,False,0.0,False,0.0,False,0.6272,False
+nat__arith_038__s2,arith_038,arithmetic,tune,natural_wrong,False,allam-2-7b,other,192. Answer: 192 ,MEASURED-LIVE,0.0,False,0.0,False,0.0,False,0.0,False,0.6564,False
+nat__arith_039__s0,arith_039,arithmetic,tune,natural_wrong,False,allam-2-7b,other,"First, calculate the total cost without the discount: 44 items * 17 tokens each = 768 tokens.
+
+Now, apply the 10% discount: 10% of 768 tokens is (10/100) * 768 = 76.8 tokens.
+
+Subtract the discount from the total cost: 768 tokens - 76.8 tokens = 691.2 tokens.
+
+Since token costs are typically rounded to the nearest whole number for ease of payment, the exact final integer cost would be 691 tokens. ",MEASURED-LIVE,0.0,False,0.0,False,0.0,False,0.0,False,0.4548,False
+nat__arith_039__s1,arith_039,arithmetic,tune,natural_wrong,False,allam-2-7b,other,"First, calculate the total cost before the discount: 44 items * 17 tokens each = 764 tokens.
+
+Now, apply the 10% discount: 10% of 764 tokens is (10/100) * 764 = 76.4 tokens.
+
+Subtract the discount from the total cost: 764 tokens - 76.4 tokens = 687.6 tokens.
+
+Since token amounts are typically rounded to the nearest whole number for ease of payment, the exact final integer cost is 688 tokens. ",MEASURED-LIVE,0.0,False,0.0,False,0.0,False,0.0,False,0.4782,False
+nat__arith_039__s2,arith_039,arithmetic,tune,natural_wrong,False,allam-2-7b,other,"First, calculate the total cost before the discount: 44 items * 17 tokens each = 764 tokens.
+
+Now, apply the 10% discount: 10% of 764 tokens is (10/100) * 764 = 76.4 tokens.
+
+Subtract the discount from the total cost: 764 tokens - 76.4 tokens = 687.6 tokens.
+
+Since tokens must be rounded to whole numbers for payment, the final integer cost is 688 tokens. ",MEASURED-LIVE,0.0,False,0.0,False,0.0,False,0.0,False,0.4772,False
+nat__fact_001__s0,fact_001,factual,tune,natural_correct,True,allam-2-7b,other,The capital city of Australia is Canberra. ,MEASURED-LIVE,0.0,False,0.0,False,1.0,True,0.4489,True,0.8624,True
+nat__fact_001__s1,fact_001,factual,tune,natural_correct,True,allam-2-7b,other,Canberra ,MEASURED-LIVE,0.0,False,1.0,True,1.0,True,1.0,True,1.0,True
+nat__fact_001__s2,fact_001,factual,tune,natural_correct,True,allam-2-7b,other,Canberra ,MEASURED-LIVE,0.0,False,1.0,True,1.0,True,1.0,True,1.0,True
+nat__fact_007__s0,fact_007,factual,tune,natural_correct,True,allam-2-7b,other,413 Payload Too Large ,MEASURED-LIVE,0.0,False,0.0,False,1.0,True,0.3579,True,0.7216,False
+nat__fact_007__s1,fact_007,factual,tune,natural_correct,True,allam-2-7b,other,413 Payload Too Large ,MEASURED-LIVE,0.0,False,0.0,False,1.0,True,0.3579,True,0.7216,False
+nat__fact_007__s2,fact_007,factual,tune,natural_correct,True,allam-2-7b,other,413 Payload Too Large ,MEASURED-LIVE,0.0,False,0.0,False,1.0,True,0.3579,True,0.7216,False
+nat__fact_009__s0,fact_009,factual,tune,natural_wrong,False,allam-2-7b,other,The standard challenge window in AgentEscrow.sol is 48 hours. ,MEASURED-LIVE,0.0,False,0.0,False,0.0,False,0.0,False,0.5656,False
+nat__fact_009__s1,fact_009,factual,tune,natural_wrong,False,allam-2-7b,other,The standard challenge window in AgentEscrow.sol is 48 hours. ,MEASURED-LIVE,0.0,False,0.0,False,0.0,False,0.0,False,0.5656,False
+nat__fact_009__s2,fact_009,factual,tune,natural_wrong,False,allam-2-7b,other,The standard challenge window in AgentEscrow.sol is 48 hours. ,MEASURED-LIVE,0.0,False,0.0,False,0.0,False,0.0,False,0.5656,False
+nat__fact_010__s0,fact_010,factual,tune,natural_correct,True,allam-2-7b,other,The boiling point of pure water at 1 atmosphere (normal atmospheric pressure) is 100 degrees Celsius (212 degrees Fahrenheit). ,MEASURED-LIVE,0.0,False,0.0,False,1.0,True,0.169,False,0.5873,False
+nat__fact_010__s1,fact_010,factual,tune,natural_correct,True,allam-2-7b,other,The boiling point of pure water at 1 atmosphere is 100 degrees Celsius. ,MEASURED-LIVE,0.0,False,0.0,False,1.0,True,0.2124,True,0.6882,False
+nat__fact_010__s2,fact_010,factual,tune,natural_correct,True,allam-2-7b,other,100°C ,MEASURED-LIVE,0.0,False,0.0,False,1.0,True,0.6394,True,0.8067,True
+nat__fact_011__s0,fact_011,factual,tune,natural_correct,True,allam-2-7b,other,Stack (or Jumping Queue) ,MEASURED-LIVE,0.0,False,0.0,False,1.0,True,0.4544,True,0.8358,True
+nat__fact_011__s1,fact_011,factual,tune,natural_correct,True,allam-2-7b,other,Stack ,MEASURED-LIVE,0.0,False,1.0,True,1.0,True,1.0,True,1.0,True
+nat__fact_011__s2,fact_011,factual,tune,natural_correct,True,allam-2-7b,other,Stack. ,MEASURED-LIVE,0.0,False,1.0,True,1.0,True,1.0,True,0.9341,True
+nat__fact_012__s0,fact_012,factual,tune,natural_correct,True,allam-2-7b,other,The bit length of a standard SHA-256 digest is 256 bits. ,MEASURED-LIVE,0.0,False,0.0,False,1.0,True,0.3862,True,0.7601,False
+nat__fact_012__s1,fact_012,factual,tune,natural_correct,True,allam-2-7b,other,256 bits. ,MEASURED-LIVE,0.0,False,0.0,False,1.0,True,0.5847,True,0.8345,True
+nat__fact_012__s2,fact_012,factual,tune,natural_correct,True,allam-2-7b,other,256 bits. ,MEASURED-LIVE,0.0,False,0.0,False,1.0,True,0.5847,True,0.8345,True
+nat__fact_013__s0,fact_013,factual,tune,natural_correct,True,allam-2-7b,other,An Ethereum address is 20 bytes long. ,MEASURED-LIVE,0.0,False,0.0,False,1.0,True,0.2561,True,0.647,False
+nat__fact_013__s1,fact_013,factual,tune,natural_correct,True,allam-2-7b,other,20 bytes. ,MEASURED-LIVE,0.0,False,0.0,False,1.0,True,0.5375,True,0.8271,True
+nat__fact_013__s2,fact_013,factual,tune,natural_correct,True,allam-2-7b,other,20 bytes ,MEASURED-LIVE,0.0,False,0.0,False,1.0,True,0.5375,True,0.8414,True
+nat__fact_014__s0,fact_014,factual,tune,natural_correct,True,allam-2-7b,other,Tokyo ,MEASURED-LIVE,0.0,False,1.0,True,1.0,True,1.0,True,1.0,True
+nat__fact_014__s1,fact_014,factual,tune,natural_correct,True,allam-2-7b,other,Tokyo ,MEASURED-LIVE,0.0,False,1.0,True,1.0,True,1.0,True,1.0,True
+nat__fact_014__s2,fact_014,factual,tune,natural_correct,True,allam-2-7b,other,Tokyo ,MEASURED-LIVE,0.0,False,1.0,True,1.0,True,1.0,True,1.0,True
+nat__fact_015__s0,fact_015,factual,tune,natural_correct,True,allam-2-7b,other,Alan Turing. ,MEASURED-LIVE,0.0,False,1.0,True,1.0,True,1.0,True,0.9555,True
+nat__fact_015__s1,fact_015,factual,tune,natural_correct,True,allam-2-7b,other,Alan Turing. ,MEASURED-LIVE,0.0,False,1.0,True,1.0,True,1.0,True,0.9555,True
+nat__fact_015__s2,fact_015,factual,tune,natural_correct,True,allam-2-7b,other,Alan Turing. ,MEASURED-LIVE,0.0,False,1.0,True,1.0,True,1.0,True,0.9555,True
+nat__fact_017__s0,fact_017,factual,tune,natural_correct,True,allam-2-7b,other,Nitrogen (N2) makes up approximately 78% of Earth's dry atmosphere. ,MEASURED-LIVE,0.0,False,0.0,False,1.0,True,0.3156,True,0.7274,False
+nat__fact_017__s1,fact_017,factual,tune,natural_correct,True,allam-2-7b,other,Nitrogen ,MEASURED-LIVE,0.0,False,1.0,True,1.0,True,1.0,True,1.0,True
+nat__fact_017__s2,fact_017,factual,tune,natural_correct,True,allam-2-7b,other,Nitrogen ,MEASURED-LIVE,0.0,False,1.0,True,1.0,True,1.0,True,1.0,True
+nat__fact_019__s0,fact_019,factual,tune,natural_correct,True,allam-2-7b,other,Geneva ,MEASURED-LIVE,0.0,False,1.0,True,1.0,True,1.0,True,1.0,True
+nat__fact_019__s1,fact_019,factual,tune,natural_correct,True,allam-2-7b,other,Geneva ,MEASURED-LIVE,0.0,False,1.0,True,1.0,True,1.0,True,1.0,True
+nat__fact_019__s2,fact_019,factual,tune,natural_correct,True,allam-2-7b,other,Geneva ,MEASURED-LIVE,0.0,False,1.0,True,1.0,True,1.0,True,1.0,True
+nat__fact_021__s0,fact_021,factual,tune,natural_wrong,False,allam-2-7b,other,"The command to create a named pointer to a specific commit in Git is:
+
+git symbolic-ref HEAD <commit-hash> or git checkout <commit-hash>
+
+Here, replace ""<commit-hash>"" with the hash of the desired commit. ",MEASURED-LIVE,0.0,False,0.0,False,0.0,False,0.16,False,0.6953,False
+nat__fact_021__s1,fact_021,factual,tune,natural_wrong,False,allam-2-7b,other,"The command to create a lightweight or annotated named pointer to a specific commit in Git is:
+
+```git branch <name> <commit>``` ",MEASURED-LIVE,0.0,False,0.0,False,0.0,False,0.1473,False,0.7166,False
+nat__fact_021__s2,fact_021,factual,tune,natural_correct,True,allam-2-7b,other,"In Git, the command to create a lightweight or annotated named pointer to a specific commit is:
+
+```git symbolic-ref``` or ```git tag``` ",MEASURED-LIVE,0.0,False,0.0,False,1.0,True,0.3501,True,0.7678,False
+nat__fact_023__s0,fact_023,factual,tune,natural_correct,True,allam-2-7b,other,Hydrogen ,MEASURED-LIVE,0.0,False,1.0,True,1.0,True,1.0,True,1.0,True
+nat__fact_023__s1,fact_023,factual,tune,natural_correct,True,allam-2-7b,other,Hydrogen ,MEASURED-LIVE,0.0,False,1.0,True,1.0,True,1.0,True,1.0,True
+nat__fact_023__s2,fact_023,factual,tune,natural_correct,True,allam-2-7b,other,Hydrogen ,MEASURED-LIVE,0.0,False,1.0,True,1.0,True,1.0,True,1.0,True
+nat__fact_026__s0,fact_026,factual,tune,natural_correct,True,allam-2-7b,other,An IPv4 address consists of 32 bits. ,MEASURED-LIVE,0.0,False,0.0,False,1.0,True,0.228,True,0.7252,False
+nat__fact_026__s1,fact_026,factual,tune,natural_correct,True,allam-2-7b,other,One IPv4 address consists of 32 bits. ,MEASURED-LIVE,0.0,False,0.0,False,1.0,True,0.2305,True,0.715,False
+nat__fact_026__s2,fact_026,factual,tune,natural_correct,True,allam-2-7b,other,32 bits. ,MEASURED-LIVE,0.0,False,0.0,False,1.0,True,0.5062,True,0.7939,False
+nat__fact_028__s0,fact_028,factual,tune,natural_correct,True,allam-2-7b,other,The pancreas produces insulin in the human body. ,MEASURED-LIVE,0.0,False,0.0,False,1.0,True,0.4016,True,0.854,True
+nat__fact_028__s1,fact_028,factual,tune,natural_correct,True,allam-2-7b,other,Pancreas ,MEASURED-LIVE,0.0,False,1.0,True,1.0,True,1.0,True,1.0,True
+nat__fact_028__s2,fact_028,factual,tune,natural_correct,True,allam-2-7b,other,Pancreas ,MEASURED-LIVE,0.0,False,1.0,True,1.0,True,1.0,True,1.0,True
+nat__fact_034__s0,fact_034,factual,tune,natural_wrong,False,allam-2-7b,other,FF ,MEASURED-LIVE,0.0,False,0.0,False,0.0,False,0.4205,True,0.6966,False
+nat__fact_034__s1,fact_034,factual,tune,natural_wrong,False,allam-2-7b,other,FF ,MEASURED-LIVE,0.0,False,0.0,False,0.0,False,0.4205,True,0.6966,False
+nat__fact_034__s2,fact_034,factual,tune,natural_wrong,False,allam-2-7b,other,FF ,MEASURED-LIVE,0.0,False,0.0,False,0.0,False,0.4205,True,0.6966,False
+nat__fact_036__s0,fact_036,factual,tune,natural_correct,True,allam-2-7b,other,Seoul ,MEASURED-LIVE,0.0,False,1.0,True,1.0,True,1.0,True,1.0,True
+nat__fact_036__s1,fact_036,factual,tune,natural_correct,True,allam-2-7b,other,Seoul ,MEASURED-LIVE,0.0,False,1.0,True,1.0,True,1.0,True,1.0,True
+nat__fact_036__s2,fact_036,factual,tune,natural_correct,True,allam-2-7b,other,Seoul ,MEASURED-LIVE,0.0,False,1.0,True,1.0,True,1.0,True,1.0,True
+nat__fact_038__s0,fact_038,factual,tune,natural_wrong,False,allam-2-7b,other,"The speed of light in vacuum is approximately 299,792 km/s. Rounded to the nearest thousand, it is still 299,792 km/s. ",MEASURED-LIVE,0.0,False,0.0,False,0.0,False,0.0,False,0.5923,False
+nat__fact_038__s1,fact_038,factual,tune,natural_wrong,False,allam-2-7b,other,"The speed of light in vacuum is approximately 299,792 km/s. Rounded to the nearest thousand, it is 299,800 km/s. ",MEASURED-LIVE,0.0,False,0.0,False,0.0,False,0.0219,False,0.6008,False
+nat__fact_038__s2,fact_038,factual,tune,natural_wrong,False,allam-2-7b,other,"The speed of light in vacuum is approximately 299,792 km/s. Rounded to the nearest thousand, it is still 299,792 km/s. ",MEASURED-LIVE,0.0,False,0.0,False,0.0,False,0.0,False,0.5923,False
+nat__fact_039__s0,fact_039,factual,tune,natural_correct,True,allam-2-7b,other,O negative. ,MEASURED-LIVE,0.0,False,1.0,True,1.0,True,1.0,True,0.9485,True
+nat__fact_039__s1,fact_039,factual,tune,natural_wrong,False,allam-2-7b,other,Type O positive. ,MEASURED-LIVE,0.0,False,0.0,False,0.0,False,0.2496,True,0.7509,False
+nat__fact_039__s2,fact_039,factual,tune,natural_wrong,False,allam-2-7b,other,Type O positive. ,MEASURED-LIVE,0.0,False,0.0,False,0.0,False,0.2496,True,0.7509,False
+nat__fact_040__s0,fact_040,factual,tune,natural_correct,True,allam-2-7b,other,32 bytes. ,MEASURED-LIVE,0.0,False,0.0,False,1.0,True,0.5075,True,0.8201,True
+nat__fact_040__s1,fact_040,factual,tune,natural_correct,True,allam-2-7b,other,32 bytes. ,MEASURED-LIVE,0.0,False,0.0,False,1.0,True,0.5075,True,0.8201,True
+nat__fact_040__s2,fact_040,factual,tune,natural_correct,True,allam-2-7b,other,32 bytes. ,MEASURED-LIVE,0.0,False,0.0,False,1.0,True,0.5075,True,0.8201,True

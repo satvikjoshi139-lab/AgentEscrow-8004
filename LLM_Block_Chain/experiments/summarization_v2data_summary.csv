@@ -1,0 +1,5 @@
+split,task_type,checker,is_binary,label_source,headline_status,n_correct,n_paraphrased,n_subtly_wrong,n_clearly_wrong,n_rejects,frr_correct_mean,frr_correct_ci95_lo,frr_correct_ci95_hi,frr_paraphrased_mean,frr_paraphrased_ci95_lo,frr_paraphrased_ci95_hi,far_subtly_mean,far_subtly_ci95_lo,far_subtly_ci95_hi,far_clearly_mean,far_clearly_ci95_lo,far_clearly_ci95_hi,roc_auc_mean,roc_auc_ci95_lo,roc_auc_ci95_hi
+test,summarization,exact_hash,True,programmatic_keyfact,INCLUDED,60,52,36,60,80,0.0,0.0,0.0,1.0,1.0,1.0,0.0,0.0,0.0,0.05,0.0,0.1,nan,nan,nan
+test,summarization,normalized_hash,True,programmatic_keyfact,INCLUDED,60,52,36,60,80,0.0,0.0,0.0,1.0,1.0,1.0,0.0,0.0,0.0,0.05,0.0,0.1,nan,nan,nan
+test,summarization,tfidf_cosine,False,programmatic_keyfact,INCLUDED,60,52,36,60,80,0.0,0.0,0.0,0.0192,0.0,0.06,1.0,1.0,1.0,0.05,0.0,0.1,0.8148,0.7841,0.8521
+test,summarization,embedding,False,programmatic_keyfact,INCLUDED,60,52,36,60,80,0.0,0.0,0.0,0.0192,0.0,0.06,1.0,1.0,1.0,0.05,0.0,0.1,0.8189,0.785,0.8598
