@@ -1,0 +1,20 @@
+cff-version: 1.2.0
+message: "If you use this repository, please cite the manuscript and this archived version."
+title: "AgentEscrow-8004: code and data for The Equivalence Gap"
+version: v1.0-submission
+date-released: 2026-12-07
+authors:
+  - family-names: Joshi
+    given-names: Satvik
+repository-code: "https://github.com/satvikjoshi139-lab/AgentEscrow-8004"
+license: MIT
+abstract: "Optimistic ERC-8004 agent escrow prototype, bonded design, and human-audited evaluation of output-equivalence checkers."
+preferred-citation:
+  type: article
+  title: "The Equivalence Gap: Verification and Incentive Limits in Optimistic ERC-8004 Agent Escrows"
+  authors:
+    - family-names: Joshi
+      given-names: Satvik
+  year: 2026
+  notes: "Manuscript draft v7"
+# After the Zenodo release, add:  doi: 10.5281/zenodo.XXXXXXX
