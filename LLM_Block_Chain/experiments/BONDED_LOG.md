@@ -1,0 +1,9 @@
+# BONDED_LOG (MEASURED-LOCAL-EVM; forge --via-ir --optimize; branch bonded-v1)
+- Contract: contracts/src/BondedAgentEscrow.sol. Tests: PrototypeAttacks (S1-S9), BondedAgent (16), BondedInvariant (3 invariants + I4 liveness), BondedTheorem (18 cells).
+- Result: prototype S1-S9 9/9 pass (attacks succeed or are blocked as asserted); bonded scenarios 16/16 pass; invariants I1-I3 held over 256 runs / 128,000 calls (0 reverts); I4 deterministic liveness test passed.
+- Coverage (forge coverage --ir-minimum, BondedAgentEscrow.sol only): lines 150/150, statements 200/200, branches 46/46, functions 14/14. --ir-minimum may distort source mappings. 100% coverage is not a correctness claim.
+- Change made only so the coverage build compiles: mapping bounties changed from public to internal (removes the bounties(id) getter; getBounty(id) unchanged). No test used the getter.
+- Compiler-pipeline note: existing AgentEscrowTest::test_Revert_TransferFailedAndReentrancy passes 13/13 under the default pipeline but fails under --via-ir --optimize (ChallengeWindowActive != TransferFailed). Cause not established. The bonded suite needs --via-ir (stack too deep otherwise). Bonded tests use absolute-deadline warps.
+- Theorem tests: trial count reduced from preregistered 2,000 to 600 (per-test gas cap). Theorem 5: 6/6 cells pass at n=300 and n=600. Theorem 1: 15/18 at both n; different 3 cells fail each time under the fixed 0.05 ETH tolerance (unchanged). Post-hoc 3-SE criterion and Python replay: see PREREGISTRATION_bonded_amend.md. NEEDS HUMAN REVIEW.
+- Not done: Slither not run; no testnet deployment; no live bonded run. Prototype gas figures come from the mock-registry harness, not live.
+- Scenario CSV 'observed' is derived from forge pass/fail status; 'expected' text for bonded rows is in PREREGISTRATION_bonded.md. The bonded CSV holds 16 scenario tests + 2 invariant entries (4 properties).

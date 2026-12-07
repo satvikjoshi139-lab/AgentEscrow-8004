@@ -1,0 +1,19 @@
+{
+  "sample_size": 170,
+  "total_rows": 1698,
+  "sample_fraction": 0.1001,
+  "agreements": 169,
+  "disagreements": 1,
+  "agreement_rate": 0.9941,
+  "disagreement_examples": [
+    {
+      "row_id": "fact_035__paraphrased_correct__1",
+      "task_type": "factual",
+      "gold_class": "paraphrased_correct",
+      "expected_is_equivalent": true,
+      "spot_checked_equivalent": false,
+      "agree": false,
+      "note": "'layer 4' not in output"
+    }
+  ]
+}

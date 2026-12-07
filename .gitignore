@@ -21,3 +21,5 @@ site-packages/
 *.dll
 *.pyd
 *.so
+
+*.bundle

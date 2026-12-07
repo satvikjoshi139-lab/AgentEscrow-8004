@@ -1,0 +1,6 @@
+prompt,model,calls_ok,errors,distinct_hashes,mismatch_rate
+arith,openai/gpt-oss-20b,20,0,1,0.0
+fact,openai/gpt-oss-20b,20,0,1,0.0
+code,openai/gpt-oss-20b,20,0,1,0.0
+summary,openai/gpt-oss-20b,20,0,4,0.55
+creative,openai/gpt-oss-20b,20,0,1,0.0

@@ -1,0 +1,6 @@
+{
+  "calls_used": 57,
+  "tokens_used": 13189,
+  "daily_limit_stopped": true,
+  "last_error": "Error code: 429 - Rate limit reached for model `openai/gpt-oss-20b` in organization `org_01kvthsrfvf33bekbkh1entcjw` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 199903, Requested 281. Please try again in 1m19.488s. Need more tokens? Upgrade to Dev Tier today at https://conso"
+}

@@ -1,0 +1,12 @@
+{
+  "tfidf": {
+    "arithmetic": 0.2907,
+    "factual": 0.208,
+    "summarization": 0.329
+  },
+  "bge_small": {
+    "arithmetic": 0.7884,
+    "factual": 0.7983,
+    "summarization": 0.8
+  }
+}

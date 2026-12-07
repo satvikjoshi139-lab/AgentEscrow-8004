@@ -1,0 +1,8 @@
+function,prototype_median,bonded_median,dataset_label
+createBounty,138756,320617,"MEASURED-LOCAL-EVM (median, mock registry for prototype)"
+submitVerification/submitWork,312788,84981,"MEASURED-LOCAL-EVM (median, mock registry for prototype)"
+challenge,,106003,"MEASURED-LOCAL-EVM (median, mock registry for prototype)"
+attest,,85788,"MEASURED-LOCAL-EVM (median, mock registry for prototype)"
+finalize,41937,60961,"MEASURED-LOCAL-EVM (median, mock registry for prototype)"
+slash/reclaimUnverified,48770,57609,"MEASURED-LOCAL-EVM (median, mock registry for prototype)"
+withdraw,,39863,"MEASURED-LOCAL-EVM (median, mock registry for prototype)"

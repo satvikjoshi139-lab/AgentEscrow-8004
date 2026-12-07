@@ -1,0 +1,19 @@
+id,expected,observed,pass,gas,suite,dataset_label
+60sVariants_HappyChallengeSuccessNoFault,preregistered outcome (see PREREGISTRATION_bonded.md),assertions held,True,2228196,BondedAgentTest,MEASURED-LOCAL-EVM
+Bonded_S10_GrieferDisputesValidWorkLosesMinChallengeBond,preregistered outcome (see PREREGISTRATION_bonded.md),assertions held,True,871706,BondedAgentTest,MEASURED-LOCAL-EVM
+Bonded_S11_ColludingAttestorBlockedBothDirections,preregistered outcome (see PREREGISTRATION_bonded.md),assertions held,True,1959972,BondedAgentTest,MEASURED-LOCAL-EVM
+Bonded_S1_ScoreZeroChallengeSucceedsSlashesAgent,preregistered outcome (see PREREGISTRATION_bonded.md),assertions held,True,934531,BondedAgentTest,MEASURED-LOCAL-EVM
+Bonded_S2_ArbitraryEoaAttestRevertsNotValidator,preregistered outcome (see PREREGISTRATION_bonded.md),assertions held,True,595618,BondedAgentTest,MEASURED-LOCAL-EVM
+Bonded_S3_AgentSelfAttestAndChallengeRevert,preregistered outcome (see PREREGISTRATION_bonded.md),assertions held,True,864816,BondedAgentTest,MEASURED-LOCAL-EVM
+Bonded_S4_UnrelatedChallengeOnHonestWorkForfeitsBc,preregistered outcome (see PREREGISTRATION_bonded.md),assertions held,True,880282,BondedAgentTest,MEASURED-LOCAL-EVM
+Bonded_S5_NoSingleWriterLockValidatorsAttestIndependently,preregistered outcome (see PREREGISTRATION_bonded.md),assertions held,True,886055,BondedAgentTest,MEASURED-LOCAL-EVM
+Bonded_S6_FrontRunCreateBountyHasSeparateRequesterId,preregistered outcome (see PREREGISTRATION_bonded.md),assertions held,True,713820,BondedAgentTest,MEASURED-LOCAL-EVM
+Bonded_S7_ChallengeAtLastAllowedSecondSucceeds,preregistered outcome (see PREREGISTRATION_bonded.md),assertions held,True,654555,BondedAgentTest,MEASURED-LOCAL-EVM
+Bonded_S8_UnsubmittedReclaimUnverifiedNoStrandedFunds,preregistered outcome (see PREREGISTRATION_bonded.md),assertions held,True,491178,BondedAgentTest,MEASURED-LOCAL-EVM
+Bonded_S9_RequesterChallengeOnValidWorkLosesBc,preregistered outcome (see PREREGISTRATION_bonded.md),assertions held,True,870355,BondedAgentTest,MEASURED-LOCAL-EVM
+RevertingReceiverCannotBlockSettlement,preregistered outcome (see PREREGISTRATION_bonded.md),assertions held,True,938942,BondedAgentTest,MEASURED-LOCAL-EVM
+ValidationReverts_AttestFinalizeWithdrawAndReentrancy,preregistered outcome (see PREREGISTRATION_bonded.md),assertions held,True,2454039,BondedAgentTest,MEASURED-LOCAL-EVM
+ValidationReverts_ConstructorAndCreate,preregistered outcome (see PREREGISTRATION_bonded.md),assertions held,True,3175589,BondedAgentTest,MEASURED-LOCAL-EVM
+ValidationReverts_SubmitAndChallenge,preregistered outcome (see PREREGISTRATION_bonded.md),assertions held,True,1829479,BondedAgentTest,MEASURED-LOCAL-EVM
+invariant_I1_BalanceConservation,preregistered outcome (see PREREGISTRATION_bonded.md),assertions held,True,,BondedInvariantTest,MEASURED-LOCAL-EVM
+I4_BoundedLivenessZeroDust_DeterministicMix,preregistered outcome (see PREREGISTRATION_bonded.md),assertions held,True,1955578,BondedInvariantTest,MEASURED-LOCAL-EVM

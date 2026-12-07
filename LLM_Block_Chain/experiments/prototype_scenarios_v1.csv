@@ -1,0 +1,10 @@
+id,expected,observed,pass,test,gas,dataset_label
+S1,score-0 verification still pays agent the full reward,assertions held,True,test_S1_ScoreZeroFinalizesFullPayout,561709,MEASURED-LOCAL-EVM
+S2,arbitrary EOA verification accepted (score 100),assertions held,True,test_S2_ArbitraryEoaSubmitsZeroResponseHash,465197,MEASURED-LOCAL-EVM
+S3,agent self-verification accepted,assertions held,True,test_S3_AgentSelfAttestsScore100,505829,MEASURED-LOCAL-EVM
+S4,unrelated address slash refunds requester,assertions held,True,test_S4_UnrelatedThirdPartySlashesHonestWork,546829,MEASURED-LOCAL-EVM
+S5,honest verifier reverts AlreadyVerified after attacker submits first,assertions held,True,test_S5_AttackerBlocksHonestVerifierAlreadyVerified,487084,MEASURED-LOCAL-EVM
+S6,second createBounty with same requestHash reverts,assertions held,True,test_S6_AttackerFrontRunsCreateBounty,196983,MEASURED-LOCAL-EVM
+S7,slash after deadline reverts ChallengeWindowClosed; agent paid,assertions held,True,test_S7_SlashAfterDeadlineRevertsAndPaysAgent,598763,MEASURED-LOCAL-EVM
+S8,finalize and slash both revert; funds stranded,assertions held,True,test_S8_NoVerificationStrandsFundsForever,259137,MEASURED-LOCAL-EVM
+S9,requester slash after receiving work refunds requester,assertions held,True,test_S9_RequesterSlashesAfterReceivingWork,542151,MEASURED-LOCAL-EVM

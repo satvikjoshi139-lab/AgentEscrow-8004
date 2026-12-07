@@ -1,0 +1,30 @@
+{
+  "total_calls": 1073,
+  "total_tokens": 308800,
+  "per_model": {
+    "openai/gpt-oss-120b": {
+      "calls": 244,
+      "tokens": 120238,
+      "stopped_429": false,
+      "stop_reason": "model_token_cap_120000"
+    },
+    "qwen/qwen3.8-27b": {
+      "calls": 400,
+      "tokens": 116480,
+      "stopped_429": false,
+      "stop_reason": "model_call_cap_400"
+    },
+    "allam-2-7b": {
+      "calls": 400,
+      "tokens": 58960,
+      "stopped_429": false,
+      "stop_reason": "model_call_cap_400"
+    },
+    "openai/gpt-oss-20b": {
+      "calls": 29,
+      "tokens": 13122,
+      "stopped_429": true,
+      "stop_reason": "429_limit: Error code: 429 - Rate limit reached for model `openai/gpt-oss-20b` in organization `org_01kvthsrfvf33bekbkh1entcjw` service tier `on_demand` on tokens per day (TPD): Limit 200000,"
+    }
+  }
+}

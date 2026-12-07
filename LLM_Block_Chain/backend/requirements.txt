@@ -1,0 +1,12 @@
+fastapi
+uvicorn[standard]
+web3
+langgraph
+langchain-core
+openai
+eth-account
+sqlalchemy
+python-dotenv
+matplotlib
+pandas
+pytest
