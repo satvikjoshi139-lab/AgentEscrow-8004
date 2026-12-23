@@ -1,138 +1,136 @@
 # AgentEscrow-8004
 
-Software artifact and empirical evaluation archive for:
+Authoritative software artifact and empirical reproducibility archive for:
 
 > **The Equivalence Gap: Verification and Incentive Limits in Optimistic ERC-8004 Agent Escrows**  
-> Satvik Joshi — School of Computer Science and Engineering, KIIT Deemed to be University, Bhubaneswar, Odisha 751024, India (`2305073@kiit.ac.in`)
+> **Authors:** Satvik Joshi (`2305073@kiit.ac.in`), Arup Sarkar (`arup.sarkarfcs@kiit.ac.in`)  
+> School of Computer Science and Engineering, KIIT Deemed to be University, Bhubaneswar, Odisha 751024, India
 
 ---
 
-## 1. Overview & Key Findings
+## 1. Project Overview & Evidence Provenance Tiers
 
-This repository accompanies a two-part empirical and architectural study of optimistic verification in ERC-8004 AI agent escrows:
+This repository supports **ScienceDirect (Elsevier)** peer review with end-to-end smart contract code, Foundry test/gas suites, sandboxed off-chain verification software, archived human-label and adversary-ladder datasets, and live Base Sepolia (`Chain ID 84532`) settlement records.
 
-- **Part I — Formal Characterization of Optimistic V1 Escrows:** Analyzes `AgentEscrow.sol` across nine executed attack scenarios (`S1–S9`) and proves five formal theorems covering deterrence, the **Equivalence Gap** ($J = 1 - \mathrm{FAR} - \mathrm{FRR} \le 0 \implies$ no finite bond deters cheating), the verifier's dilemma, prototype insecurity, and griefing bounds. Evaluates practical free-text checkers (exact/normalized hashing, TF-IDF cosine, dense embeddings, and rule extractors) against human labels, static adversaries, and an iterative LLM attacker.
-- **Part II — Constructive Fix (`AgentEscrowV2`):** Implements `AgentEscrowV2.sol` + `CodeBountyVerifier.sol` alongside a sandboxed deterministic test runner (`backend/app/checker.py`), an AsyncWeb3/SQLite listener and LangGraph verifier (`backend/app/`), and a Next.js telemetry dashboard (`frontend/`). By restricting settlement to typed, unit-test-verified code outputs ($J = 1$ by construction), separating bonded roles (`requester != agent != verifier`), and enforcing bonded disputes plus a 30-day post-finalization fraud window, `AgentEscrowV2` closes `S1–S9`.
+1. **Part I — Formal Characterization of Optimistic V1 Escrows:** Demonstrates nine executed attack scenarios (`S1–S9`) against the V1 prototype (`AgentEscrow.sol`) and proves five formal theorems covering deterrence, the **Equivalence Gap** ($J = 1 - \mathrm{FAR} - \mathrm{FRR} \le 0 \implies$ no finite bond deters cheating), the verifier's dilemma, prototype insecurity, and griefing bounds. Evaluates practical free-text checkers (exact/normalized hashing, TF-IDF cosine, `bge-small` embeddings, and rule extractors) against human labels (`120` rows), static adversaries (`720` test outputs/checker), and a PAIR-style iterative LLM attacker (`ATK_B`, `31` tasks).
+2. **Part II — Constructive Fix (`AgentEscrowV2` & `CodeBountyVerifier`):** Restricts settlement to typed, executable code outputs verified by a deterministic unit-test runner ($J = 1$ by construction), enforces constructor-configured bonds (`_minBondV`, `_minBondA`, `_minBondR`, `_minBondC`), separates the bonded verifier from requester and agent addresses, gates result recording via `onlyAuthorizedRunner` + `ResultNotRecorded`, adds failure/dispute fund release (`refundDisputedOrFailed()`), and includes a 30-day post-finalization fraud-proof window.
 
----
+### Separated Evidence Tiers
 
-## 2. Repository Structure
+Empirical evidence across distinct execution environments is never pooled and is tagged identically to the manuscript:
 
-*(Note: Project directories were flattened from `LLM_Block_Chain/` to the repository root for standardized build paths.)*
-
-| Path | Role in the Study |
+| Tag | Meaning |
 | :--- | :--- |
-| `contracts/` | V1 contracts (`AgentEscrow.sol`, `OptimisticValidationAdapter.sol`), V2 contracts (`AgentEscrowV2.sol`, `CodeBountyVerifier.sol`), and Foundry tests (`PrototypeAttacks.t.sol`, `AgentEscrow.t.sol`, `AgentEscrowV2.t.sol`) |
-| `backend/` | Deterministic sandboxed code checker (`app/checker.py`), V2 FastAPI endpoints (`app/main.py`), AsyncWeb3 event listener (`app/listener.py`), SQLite store (`app/db.py`), LangGraph agent (`app/agent.py`), and `tests/` |
-| `frontend/` | Next.js App Router + wagmi/viem UI for Base Sepolia (`84532`), including bounty detail verification (`app/bounty/[hash]/page.tsx`) and protocol telemetry (`app/dashboard/page.tsx`, `lib/api.ts`) |
-| `eval/` | Offline corpus tasks (`tasks.jsonl`), model outputs (`outputs.jsonl`), free-text checker implementations (`checkers.py`, `extract_checker.py`), and human audit builder (`build_label_audit.py`) |
-| `experiments/` | Raw and summary CSVs for re-execution determinism, static adversary ladders, iterative `ATK_B` runs (`pair_attacker_adaptive2_raw.csv`), natural errors, and bond sensitivity tables |
-| `labels_work/` | Human-annotated ground truth sheet (`label_audit_v3_human.csv`) and archived live/bonded verification logs |
-| `benchmark/` | DeepProve published zkML baseline (`results/deepprove_baseline.csv`) and live benchmarking utilities |
-| `sybil-harness/` | Permissionless Sybil feedback injection harness (`inject.py`) |
-| `threat-model/` | Numerical checks for Theorems 1–5 and reputation survival analysis (`survival.py`, `incentives.py`) |
-| `scripts/` | Verification gate scripts (`verify_m0.sh`–`verify_m6.sh`) and Base Sepolia testnet helpers (`bridge_to_base.py`, `deploy_live.py`) |
-| `results/` | Archived plots (`adversary_ladder_far_v2.png`, `equivalence_far_frr.png`, `equivalence_roc_curves.png`) and verification logs |
+| **`(R)`** | Directly recomputed from archived scripts, contracts, Foundry reports, or CSV/JSON files in this repository |
+| **`(P)`** | Pipeline-reported summary metrics preserved in archived CSVs without re-calling external LLM APIs |
+| **`(†)`** | Original-harness py-evm attack findings (`S1–S9`) independently reproduced in the local Foundry suite |
 
 ---
 
-## 3. Evidence Tiers & Reproducibility Matrix
+## 2. Paper-to-Artifact Traceability Map (Tables, Theorems & Live Proofs)
 
-Results across distinct evidence tiers are kept strictly separate. Provenance tags follow the manuscript convention: **(R)** recomputed from repository files, **(P)** pipeline-reported summary CSVs, and **(†)** original-harness findings reproduced independently in Foundry.
+Every claim, theorem, table, figure, and transaction hash reported in the manuscript maps 1-to-1 to the repository files below:
 
-| Paper Claim / Artifact | Environment | Script / Test / Data Path | Tag | Verified Key Metrics |
-| :--- | :--- | :--- | :--- | :--- |
-| **V1 Attack Scenarios (`S1–S9`) & Reentrancy Trace** | Local EVM / Foundry (`solc 0.8.28`) | `contracts/test/PrototypeAttacks.t.sol`, `contracts/test/AgentEscrow.t.sol` | `(†, R)` | `9/9` attack tests pass; `13/13` V1 suite passes under default, `--optimize`, and `--via-ir` (`-vvvv` confirms `ReentrancyGuardReentrantCall()` → `TransferFailed()`) |
-| **Human Audit & Free-Text Checkers** | Offline corpus (`80` arith/factual, `36` summary rows) | `labels_work/label_audit_v3_human.csv`, `eval/checkers.py` | `(R)` | `105/116` agreement (`90.5%`, $\kappa = 0.811$); exact/norm hash $J = 0.000$; whole-word extractor $J = 0.604$ |
-| **Iterative Attacker (`ATK_B`) & Validity Gates** | Offline PAIR-style attack logs (`qwen/qwen3.8-27b`, `31` tasks, `5` rounds) | `experiments/pair_attacker_adaptive2_raw.csv`, `experiments/equivalence_adversary_raw_v2.csv` | `(R, P)` | Declared-answer FAR: `0.323` (embed), `0.323` (hardened), `0.290` (TF-IDF); Output-level gate wins: `0/31` (`0.000`), `8/31` (`0.258`), `6/31` (`0.194`) |
-| **AgentEscrowV2 Closure, Fuzzing & Isolated Gas** | Local Foundry (`--gas-report`, `--ir-minimum`) | `contracts/test/AgentEscrowV2.t.sol`, `contracts/src/AgentEscrowV2.sol` | `(R)` | `12/12` pass (`S1–S9`, happy path, `256`-run fuzz); `92.50%` line coverage; isolated lifecycle avg gas `56,349–181,164` (`finalize` avg `97,936`; deploy `2,677,374`) |
-| **Deterministic Checker (`J = 1`)** | Sandboxed subprocess (`pytest`) | `backend/app/checker.py`, `backend/tests/test_checker.py` | `(R)` | `7 passed, 1 skipped` (Windows OS network-namespace skip); `test_reexecution_hash_stable` passes |
-| **V2 Fork Integration & 4-Bounty Telemetry** | Anvil fork of Base Sepolia (`Chain ID 84532`) | `backend/tests/test_integration.py`, `frontend/app/dashboard/page.tsx`, `frontend/lib/api.ts` | `(R)` | `4/4` integration scenarios pass; dashboard records `4` bounties (`1,280,849` cumulative estimated gas, `1.50 s` avg latency, resolved `Canonical Output Hash`) |
+| Paper Reference | Verified Key Claims / Metrics | Provenance | Exact Repository File(s) |
+| :--- | :--- | :--- | :--- |
+| **Section II Baselines** | DeepProve throughput (`174 tok/min` GPT-2, `86 tok/min` Gemma 3, `1,855 tok/min` distributed); LLM determinism (`100` live calls, `0.55` summary hash mismatch rate) | `(R, P)` | [`benchmark/results/deepprove_baseline.csv`](benchmark/results/deepprove_baseline.csv), [`benchmark/run_deepprove.py`](benchmark/run_deepprove.py), [`experiments/determinism_summary.csv`](experiments/determinism_summary.csv), [`experiments/determinism_raw.csv`](experiments/determinism_raw.csv), [`experiments/determinism.py`](experiments/determinism.py) |
+| **Theorems 1 & 5** | `200,000`-draw randomized deterrence equivalence check (`0` mismatches) and `200,000`-draw griefing bound check (`0` mismatches) | `(R)` | [`eval/bond_table.py`](eval/bond_table.py), [`eval/theory_check.py`](eval/theory_check.py), [`experiments/theory_check_v2.csv`](experiments/theory_check_v2.csv), [`results/theory_notes.md`](results/theory_notes.md) |
+| **Table I, Theorem 4 & Section III-D** | V1 attack scenarios `S1–S9` (`196,983–598,763` gas); `13/13` V1 Foundry tests passing across default, `--optimize`, and `--via-ir` (`ReentrancyGuardReentrantCall()` → `TransferFailed()`: `1,647,669` / `1,975,850` gas) | `(†, R)` | [`contracts/src/AgentEscrow.sol`](contracts/src/AgentEscrow.sol), [`contracts/src/OptimisticValidationAdapter.sol`](contracts/src/OptimisticValidationAdapter.sol), [`contracts/test/PrototypeAttacks.t.sol`](contracts/test/PrototypeAttacks.t.sol), [`contracts/test/AgentEscrow.t.sol`](contracts/test/AgentEscrow.t.sol), [`experiments/prototype_scenarios_v1.csv`](experiments/prototype_scenarios_v1.csv) |
+| **Tables III–VI & Figs. 3–4** | Human audit (`120` rows, `105/116` agreement, $\kappa = 0.811$; exact/norm hash $J = 0.000$, whole-word extractor $J = 0.604$); static ladder (`720` outputs/checker); iterative `ATK_B` (`31` tasks, `5` rounds, output-level wins `0/31`, `8/31`, `6/31`); required bond multiples $B^*/R$ | `(R, P)` | [`labels_work/label_audit_v3_human.csv`](labels_work/label_audit_v3_human.csv), [`eval/checkers.py`](eval/checkers.py), [`eval/extract_checker.py`](eval/extract_checker.py), [`experiments/paper_tables_v2.csv`](experiments/paper_tables_v2.csv), [`experiments/equivalence_adversary_raw_v2.csv`](experiments/equivalence_adversary_raw_v2.csv), [`experiments/pair_attacker_adaptive2_raw.csv`](experiments/pair_attacker_adaptive2_raw.csv), [`experiments/ADAPTIVE2_LOG.md`](experiments/ADAPTIVE2_LOG.md), [`experiments/bond_table_v2.csv`](experiments/bond_table_v2.csv), [`results/adversary_ladder_far_v2.png`](results/adversary_ladder_far_v2.png), [`results/equivalence_far_frr.png`](results/equivalence_far_frr.png), [`results/equivalence_roc_curves.png`](results/equivalence_roc_curves.png) |
+| **Table II, Section IV & Proposition 1** | Constructor-configured bonds (`_minBondV/A/R/C`), `onlyAuthorizedRunner`, `ResultNotRecorded`, `refundDisputedOrFailed()`, and 30-day `submitFraudProof` window | `(R)` | [`contracts/src/AgentEscrowV2.sol`](contracts/src/AgentEscrowV2.sol), [`contracts/src/CodeBountyVerifier.sol`](contracts/src/CodeBountyVerifier.sol) |
+| **Tables VII–VIII & Section VI-B1/B2** | `16/16` Foundry `AgentEscrowV2Test` entries passing (including `256` fuzz runs); deploy `2,920,708` gas / `13,959` bytes (`AgentEscrowV2`) & `602,337` gas / `2,622` bytes (`CodeBountyVerifier`); isolated avg lifecycle gas `56,459–181,171` (`createBounty` `181,171`, `finalize` `97,936`, `refundDisputedOrFailed` `69,692`) | `(R)` | [`contracts/src/AgentEscrowV2.sol`](contracts/src/AgentEscrowV2.sol), [`contracts/src/CodeBountyVerifier.sol`](contracts/src/CodeBountyVerifier.sol), [`contracts/test/AgentEscrowV2.t.sol`](contracts/test/AgentEscrowV2.t.sol) |
+| **Section VI-B3/B4, Fig. 5 & Live Base Sepolia Proofs** | `4/4` Anvil fork integration tests; `4`-bounty telemetry dashboard (`1,280,849` cumulative estimated gas, `1.50 s` nominal latency); live Base Sepolia (`Chain ID 84532`, `0.0005 ETH` bonds, `0.0001 ETH` reward): `CodeBountyVerifier` `0xF3A2E09da7de6865Ff0dfB33BA3D16e1FA9B26E4`, `AgentEscrowV2` `0xE34bbfe36A75c7D590FeCD8be77432d09D4d62bD`, honest `finalize` tx `0xfcb24495...7002ac796` (block `75585632`, `93,120` gas), fraud `openDispute` slash tx `0x7d951ee4...b84b0b0e7` | `(R)` | [`report/figures/live_deployment.txt`](report/figures/live_deployment.txt), [`scripts/deploy_live.py`](scripts/deploy_live.py), [`backend/app/checker.py`](backend/app/checker.py), [`backend/tests/test_checker.py`](backend/tests/test_checker.py), [`backend/tests/test_integration.py`](backend/tests/test_integration.py), [`backend/app/listener.py`](backend/app/listener.py), [`backend/app/agent.py`](backend/app/agent.py), [`backend/app/main.py`](backend/app/main.py), [`backend/app/db.py`](backend/app/db.py), [`frontend/app/dashboard/page.tsx`](frontend/app/dashboard/page.tsx), [`frontend/app/bounty/[hash]/page.tsx`](frontend/app/bounty/[hash]/page.tsx), [`frontend/lib/api.ts`](frontend/lib/api.ts) |
+| **Archived V1 Live Logs & Registry Audit** | Preflight registry inspection, V1 Base Sepolia `v1`/`v2` finalize records, Sybil feedback receipts, and original forge/pytest logs | `(R, P)` | [`LLM_Block_Chain_EXPORT/experiments/optimistic_live.csv`](LLM_Block_Chain_EXPORT/experiments/optimistic_live.csv), [`LLM_Block_Chain_EXPORT/experiments/sybil_receipts.json`](LLM_Block_Chain_EXPORT/experiments/sybil_receipts.json), [`LLM_Block_Chain_EXPORT/logs/forge_test.log`](LLM_Block_Chain_EXPORT/logs/forge_test.log) |
 
 ---
 
-## 4. Installation & Reproduction Instructions
+## 3. Repository Structure
 
-Detailed artifact checklists and table-by-table reproduction notes are also documented in [REPRODUCE.md](REPRODUCE.md).
+| Directory | Contents |
+| :--- | :--- |
+| `contracts/` | Solidity contracts (`AgentEscrow.sol`, `AgentEscrowV2.sol`, `CodeBountyVerifier.sol`, `OptimisticValidationAdapter.sol`) and Foundry test suites |
+| `backend/` | Sandboxed code runner (`app/checker.py`), FastAPI service (`app/main.py`), AsyncWeb3 listener (`app/listener.py`), LangGraph verifier (`app/agent.py`), SQLite store (`app/db.py`), and `tests/` |
+| `frontend/` | Next.js App Router + wagmi/viem UI targeting Base Sepolia (`84532`) |
+| `eval/` | Offline corpus (`tasks.jsonl`, `outputs.jsonl`), free-text checkers (`checkers.py`, `extract_checker.py`), guard/theory verification scripts (`guard_tables.py`, `bond_table.py`, `theory_check.py`) |
+| `experiments/` | Raw & summary CSVs for determinism, static adversary ladders, `ATK_B` PAIR rounds, natural errors, V1 scenarios, and bond tables |
+| `labels_work/` | Single-rater human ground-truth sheet (`label_audit_v3_human.csv`) and reconstructed live finalize records |
+| `benchmark/` | DeepProve published zkML throughput baseline (`results/deepprove_baseline.csv`) and measurement helpers |
+| `threat-model/` | Incentive sensitivity & reputation survival modeling (`incentives.py`, `survival.py`) |
+| `report/figures/` | Verified live Base Sepolia deployment & transaction log (`live_deployment.txt`) |
+| `scripts/` | Base Sepolia testnet deployment (`deploy_live.py`, `bridge_to_base.py`) and milestone verification scripts (`verify_m0.sh`–`verify_m6.sh`) |
+| `LLM_Block_Chain_EXPORT/` | Preserved pre-flatten experimental raw CSVs, broadcast JSONs, and test logs |
+
+---
+
+## 4. Step-by-Step Reviewer Reproduction Instructions
 
 ### Prerequisites
-- [Foundry](https://book.getfoundry.sh/) (`forge`, `cast`, `anvil` — verified with `forge 1.10.1` / `solc 0.8.28`)
-- Python `3.12+` with `pip`
-- Node.js `18+` and `npm`
 
-### 1. Smart Contracts & Isolated Gas Reports (Foundry)
+- **Foundry:** `forge`, `cast`, `anvil` (`solc 0.8.28`, tested with `forge 1.10.1`) — https://book.getfoundry.sh/
+- **Python:** `3.12+` with `pip`
+- **Node.js:** `18+` with `npm` (for optional frontend inspection)
+
+### Step 1: Smart Contracts, Tests & Isolated Gas Reports (`Table I`, `Tables VII–VIII`, `Proposition 1`)
 
 ```bash
 cd contracts
-# V2 attack-closure suite (S1–S9), happy path, and 256-run fuzzing
-forge test -vvv --match-contract AgentEscrowV2
 
-# Isolated per-function gas metering
-forge test --match-contract AgentEscrowV2 --gas-report
+# Compile all contracts and test suites cleanly
+forge build --via-ir
 
-# V2 line coverage
-forge coverage --match-contract AgentEscrowV2 --ir-minimum
-
-# V1 regression & optimized reentrancy trace verification
+# V1 prototype attack scenarios (S1–S9) & 13-test V1 regression suite
+forge test -vvv --match-contract AgentEscrow
 forge test --match-contract AgentEscrowTest --optimize --optimizer-runs 200
 forge test --match-test test_Revert_TransferFailedAndReentrancy --via-ir -vvvv
+
+# V2 attack-closure suite (16 passing entries incl. S1–S9, access-control/refund tests, and 256 fuzz runs)
+forge test -vvv --match-contract AgentEscrowV2
+
+# Isolated per-function gas metering & deployment size (Table VIII)
+forge test --match-contract AgentEscrowV2 --gas-report
 ```
 
-### 2. Python Checker & Anvil Fork Integration
+### Step 2: Offline Python Metric, Table & Theorem Recomputation (`(R)` Claims)
 
 ```bash
 python -m venv .venv
-# Linux/macOS: source .venv/bin/activate
 # Windows PowerShell: .venv\Scripts\Activate.ps1
-pip install -r backend/requirements.txt
+# Linux/macOS:        source .venv/bin/activate
+pip install -r backend/requirements.txt numpy scipy scikit-learn pytest
 
-# M2: Deterministic code checker tests
-bash ./scripts/verify_m2.sh
+# Verify paper_tables_v2.csv schema invariants (no pooled FRR; binary AUCs are NaN)
+python eval/guard_tables.py
 
-# M3: Launch Base Sepolia Anvil fork (84532) and run 4/4 E2E integration tests
-bash ./scripts/verify_m3.sh
+# Recompute Theorems 1 & 5 200,000-draw algebraic verification checks (0 mismatches expected)
+python -c "import eval.bond_table as bt, eval.theory_check as tc; print('Thm1 mismatches:', bt.run_200k_payoff_check()); print('Thm5 mismatches:', tc.verify_theorem_5())"
+
+# Deterministic sandboxed code checker tests (7 passed; network isolation test skipped on Windows)
+python -m pytest backend/tests/test_checker.py -v
 ```
 
-### 3. Frontend Telemetry UI
+### Step 3: Base Sepolia Anvil Fork Integration (`4/4` Scenarios)
+
+Start a local Base Sepolia fork (`Chain ID 84532`) in one terminal, then run the V2 integration suite:
 
 ```bash
-cd frontend
-npm install
-npm run build
-# Optional offline demo mode without backend/Anvil:
-# NEXT_PUBLIC_USE_MOCK=true npm run dev
+anvil --fork-url https://sepolia.base.org --chain-id 84532 --port 8545
+python -m pytest backend/tests/test_integration.py -v
 ```
 
-### 4. Research Baselines & Threat Model
+### Step 4: Inspecting Live Base Sepolia V2 Settlement Transactions
 
-```bash
-python benchmark/run_deepprove.py
-python threat-model/survival.py --demo
-python sybil-harness/inject.py --dry-run --count 5 --agent-id 1
-```
+All BaseScan transaction hashes for the public Base Sepolia (`84532`) run—deploying `CodeBountyVerifier` and `AgentEscrowV2` with `0.0005 ETH` minimum bonds, registering a verifier, recording `passed=True` + post-window `finalize` (`0xfcb24495...7002ac796`), and executing `openDispute` slashing (`0x7d951ee4...b84b0b0e7`)—are recorded in [`report/figures/live_deployment.txt`](report/figures/live_deployment.txt) and reproducible with [`scripts/deploy_live.py`](scripts/deploy_live.py) using a funded `LIVE_DEPLOYER_KEY`.
 
 ---
 
 ## 5. Scope, Limitations & Security Notice
 
-- **Research Prototype Only (Testnet `84532`):** `AgentEscrow.sol` (V1) is intentionally vulnerable and preserved solely as empirical evidence for Part I. `AgentEscrowV2.sol` is an **unaudited research prototype** designed for Base Sepolia (`Chain ID 84532`). Do not deploy with real funds or on Ethereum/Base mainnet.
-- **Typed Output Scope:** `AgentEscrowV2` avoids the Equivalence Gap ($J \le 0$) only for outputs that admit a deterministic unit-test suite ($J = 1$ by construction). Open-ended free-text verification remains out of scope.
-- **Windows Sandbox Limitation:** `test_no_network_in_sandbox` is skipped on Windows (`os.name == "nt"`) because `subprocess.run` cannot enforce OS-level network namespaces without AppContainer.
-- **Testnet Bridge Note:** An Ethereum Sepolia L1→Base Sepolia L2 bridge deposit (`0xbbcbec6ebd2bccd4d1b587cc4e30e1c35ad4d9631761e17a469be442e1be9307`) was broadcast, while public L2 relay delay constrained V2 end-to-end execution to the local Base Sepolia Anvil fork (`84532`).
+- **Research Artifact Only (`Chain ID 84532`):** `AgentEscrow.sol` (V1) is intentionally vulnerable and preserved solely as empirical evidence for Part I. `AgentEscrowV2.sol` is an **unaudited research prototype** evaluated on Foundry, Anvil, and Base Sepolia (`84532`). Do not deploy with real mainnet assets.
+- **Typed Output Scope:** `AgentEscrowV2` avoids the Equivalence Gap ($J \le 0$) only when correctness is decided by a deterministic unit-test suite ($J = 1$ by construction) and recorded faithfully by an authorized runner (`onlyAuthorizedRunner`). As documented in Proposition 1 Scope, `refundDisputedOrFailed()` checks `lastPassed` and `disputed` without querying `CodeBountyVerifier`.
+- **Windows Checker Note:** `test_no_network_in_sandbox` is skipped on Windows (`os.name == "nt"`), where Python `subprocess.run` cannot create OS network namespaces.
 
 ---
 
 ## 6. Citation & License
 
-If you use this software or dataset, please cite [CITATION.cff](CITATION.cff):
-
-```bibtex
-@article{joshi2026equivalence,
-  title   = {The Equivalence Gap: Verification and Incentive Limits in Optimistic ERC-8004 Agent Escrows},
-  author  = {Joshi, Satvik},
-  year    = {2026},
-  url     = {https://github.com/satvikjoshi139-lab/AgentEscrow-8004}
-}
-```
-
-Project source code is released under the **MIT License** ([LICENSE](LICENSE)). DeepProve benchmark baselines (`benchmark/results/deepprove_baseline.csv`) reference third-party software licensed for **evaluation only, not commercial use**.
+Cite [`CITATION.cff`](CITATION.cff) when referencing this artifact or manuscript. Source code is released under the **MIT License** ([`LICENSE`](LICENSE)). External zkML baseline figures ([`benchmark/results/deepprove_baseline.csv`](benchmark/results/deepprove_baseline.csv)) carry upstream evaluation-only license terms.

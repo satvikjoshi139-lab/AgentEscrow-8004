@@ -38,19 +38,31 @@ frontend/out/
 # Generated experiment & threat-model outputs
 benchmark/results/*.csv
 !benchmark/results/.gitkeep
+!benchmark/results/deepprove_baseline.csv
 threat-model/out/
 
-# Manuscript drafts, report artifacts & screenshot automation
+# Manuscript drafts, Word/PDF exports, report artifacts & screenshot/docx automation
 *.docx
 ~$*.docx
+*Submission_Ready*.pdf
+*manuscript*.pdf
 *.pdf
 !contracts/lib/openzeppelin-contracts/**/*.pdf
 report/
+!report/figures/
+!report/figures/live_deployment.txt
 tests/ui_screenshot.py
+*docx*.py
+make_doc*.py
+generate_doc*.py
+create_doc*.py
+build_paper*.py
 scripts/export_submission_package.py
 scripts/generate_*.py
 scripts/master_orchestrator.py
 scripts/run_demo.ps1
+LLM_Block_Chain_EXPORT/*.docx
+LLM_Block_Chain_EXPORT/*.zip
 
 # OS / Editor
 .DS_Store
