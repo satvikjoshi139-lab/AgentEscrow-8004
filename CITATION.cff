@@ -16,5 +16,5 @@ preferred-citation:
     - family-names: Joshi
       given-names: Satvik
   year: 2026
-  notes: "Manuscript draft v7"
+  notes: "Code and empirical evaluation archive for AgentEscrow (V1) and AgentEscrowV2"
 # After the Zenodo release, add:  doi: 10.5281/zenodo.XXXXXXX

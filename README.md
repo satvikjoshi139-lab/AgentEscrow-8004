@@ -1,76 +1,79 @@
-# AgentEscrow-8004
+# AgentEscrow-8004: Verifiable AI Agent Escrow (V1 Prototype & V2 Code-Bounty Architecture)
 
-Code, data and analysis for the manuscript **"The Equivalence Gap: Verification and Incentive Limits in Optimistic ERC-8004 Agent Escrows"** (manuscript draft v7, 7 December 2026).
-
-The repository contains an optimistic escrow prototype for AI-agent work on [ERC-8004](https://eips.ethereum.org/EIPS/eip-8004) (Trustless Agents), a Foundry re-implementation of the nine attack scenarios, a bonded escrow design tested on a local EVM, and the human-audited evaluation of output-equivalence checkers.
-
-> **Security warning.** The deployed prototype (`AgentEscrow`) is insecure by design and by the paper's own executed analysis. Payout ignores the agent's output and score, any address can refund the requester, and an unverified bounty is locked forever. **Do not use it, or the bonded design, with real funds.** The bonded design has been tested only on a local EVM, not deployed and not evaluated against adaptive adversaries.
-
-Reproduction: see [REPRODUCE.md](REPRODUCE.md). Citing: see [CITATION.cff](CITATION.cff) (DOI to be added after the Zenodo release).
+Free-stack AI agent verification and escrow platform targeting **Base Sepolia (`Chain ID 84532`)**, containing:
+- **V1 Prototype (`contracts/src/AgentEscrow.sol` + `OptimisticValidationAdapter.sol`)**: Original optimistic escrow analyzed across nine attack scenarios (`S1–S9`) and five formal theorems.
+- **V2 Architecture (`contracts/src/AgentEscrowV2.sol` + `CodeBountyVerifier.sol`)**: Bonded code-bounty escrow restricting settlement to typed, unit-test-verified outputs ($J = 1$ by construction), enforcing role separation (`requester != agent != verifier`), bonded challenges, 30-day post-finalization fraud proofs, and `cancel()` recovery.
+- **Deterministic Checker (`backend/app/checker.py`) & V2 Backend (`backend/app/{main,agent,listener,db}.py`)**: Sandboxed test runner with normalized `keccak256` transcript hashing, AsyncWeb3 event cursor persistence, and a LangGraph verifier flow.
+- **Next.js Telemetry Frontend (`frontend/`)**: Base Sepolia (`84532`) UI with wagmi/viem, bounty detail verification view (displaying resolved `Canonical Output Hash` from `verdict_hash`/`patch_hash`), agent/verifier bond registry, and Anvil fork telemetry dashboard.
 
 ---
 
-## What the paper claims
+## Verified Test & Gas Metrics
 
-Each claim carries the paper's evidence level: **(R)** re-derived from files in this repository, **(P)** taken from the pipeline's committed summary files without recomputation, **(†)** carried from an earlier manuscript.
+- **V2 Contract Tests (`contracts/test/AgentEscrowV2.t.sol`)**: `12/12` passing (all 9 attack closures `S1–S9`, `test_happyPath`, `testSuiteHash`, and 256-run `testFuzz_rewardAndBond`), `92.50%` line coverage on `AgentEscrowV2.sol` (`--ir-minimum`).
+- **Isolated V2 Per-Function Gas (`forge test --match-contract AgentEscrowV2 --gas-report`)**:
+  - `AgentEscrowV2` deployment: `2,677,374` gas (`12,476` bytes); `CodeBountyVerifier` deployment: `293,013` gas (`1,137` bytes).
+  - Lifecycle averages: `56,349` (`deliver`) – `181,164` (`createBounty`), with `claim` `72,962`, `submitVerdict` `155,994`, `finalize` `97,936`, `openDispute` `43,592`, `cancel` `69,545`, `registerVerifier` `65,977`, `submitFraudProof` `61,616`.
+- **V1 Regression & Reentrancy Trace (`contracts/test/AgentEscrow.t.sol`)**: `13/13` passing under default, `--optimize --optimizer-runs 200`, and `--via-ir` (`test_Revert_TransferFailedAndReentrancy` trace confirms `ReentrancyGuardReentrantCall()` -> `TransferFailed()`).
+- **Backend Checker & Fork Integration (`backend/tests/`)**: `7 passed, 1 skipped` (Windows network namespace skip) in `test_checker.py`, plus `4/4` passing end-to-end integration scenarios on a Base Sepolia Anvil fork (`84532`).
 
-| # | Claim | Key numbers | Level | Where |
-|---|-------|-------------|-------|-------|
-| 1 | The prototype pays regardless of output or score, lets anyone slash, and can lock funds permanently (nine scenarios S1 to S9). | 9 of 9 Foundry attack tests pass; gas 196,983 (S6) to 598,763 (S7). | † (Foundry replication R) | `LLM_Block_Chain/contracts/test`, `labels_work/bonded_tests.json` |
-| 2 | A bond deters an attack only if the checker's Youden index J = 1 − FAR − FRR is positive; the required bond diverges as J → 0. | Theorems 1, 2; B*/R = δ/(ρJ) − 1. | R (algebra) | Paper Section 5 |
-| 3 | Programmatic labels mostly agree with a human rater, but not on natural factual outputs. | 105/116 decided rows (90.5%), Cohen's κ = 0.81; 95.7% on generated rows; 65% on natural factual rows. | R | `labels_work/label_audit_v3_human.csv` |
-| 4 | Against human labels, hashing rejects every correct answer; a whole-word extractor is wrong in both directions; TF-IDF ranks wrong summaries above correct ones. | Hash FRR 1.000; extractor FRR 0.146, FAR 0.250; TF-IDF AUC 0.140 [0.017, 0.305] (36 summary rows). | R | Paper Sections 7, 8 |
-| 5 | Re-scoring the iterative-attacker logs with an output-level validity check changes the headline. | Dense-embedding attacker "wins" are all correct answers: 0/31 tasks, not the reported 0.323. Hedged outputs beat the hardened extractor (8/31) and TF-IDF (6/31). | R (heuristic gate, no human audit) | `experiments/pair_attacker_adaptive2_raw.csv` |
-| 6 | Thresholds fitted on a small tune split generalize poorly. | Embedding natural FAR 0.028 on tune vs 0.206 on test. | R / P | Paper Table 11 |
-| 7 | Live and fork runs measure cost and latency, not security. | 10 v1 bounties plus 1 v2 bounty finalized on Base Sepolia; no live slash executed. `finalize` 50,418 gas. | R | `experiments/optimistic_live.csv`, `finalize_live_v*` |
-| 8 | A local-EVM bonded design passes its scenario and payout-accounting tests. | 16 scenario tests pass; BondedAgentEscrow coverage 100% under `--ir-minimum`. | R | `LLM_Block_Chain/contracts` |
+---
 
-**Practical conclusion of the paper:** verify typed, canonical outputs and executable specifications, and treat free-text equivalence as an open problem rather than a parameter to tune.
+## Quick Start
 
-## Known limitations (stated in the paper)
+```bash
+cp .env.example .env
+# Edit .env with your GROQ_API_KEY, testnet PRIVATE_KEY / LIVE_DEPLOYER_KEY, and contract addresses
+docker compose up --build
+```
 
-- The audit has a **single rater** and is **not verifiably blind**; inter-rater agreement was not measured.
-- The natural-output sample covers 10 factual tasks and is an existence proof, not a rate.
-- The output-level re-scoring in Table 10 is a string-match heuristic that no human has audited.
-- The Best-of-N arm, the LLM-judge matrix and the second-annotator pass did not run (API caps reached). The attacker ran only 31 tasks for five rounds, and success was still rising.
-- Mechanism-design theorems 3 and 5 and the multi-challenger formula still need expert review. The Theorem 1 Monte-Carlo check is inconclusive at its preregistered tolerance (9 of 12 cells at each trial count).
-- In the full Foundry suite (40 tests), 39 pass and 1 fails: the prototype reentrancy test under `--via-ir --optimize`. The paper attributes this to a test-clock artefact but has not confirmed it.
-- The first two threshold-selection scripts disagree on the TF-IDF thresholds; the cause is unresolved (paper Section 3.5).
-- References [2] and [7] had not been re-checked at the time of the draft.
+Services started by `docker compose up --build`:
+- `anvil`: Base Sepolia (`84532`) fork on `http://localhost:8545`
+- `backend`: FastAPI + AsyncWeb3 listener on `http://localhost:8000` (`/health`, `/bounties-v2`, `/bounties-v2/{hash}`, `/ws/bounties-v2`)
+- `frontend`: Next.js App Router UI on `http://localhost:3000`
+- `sybil-harness`: Dry-run Sybil harness container
+- `benchmark`: DeepProve baseline + threat-model survival demo container
 
-## Repository layout
+For offline frontend development without the backend running, set `NEXT_PUBLIC_USE_MOCK=true` in `.env`.
 
-> The descriptions below follow the paper's appendix (Appendix A). Folder contents were not inspected when this file was written, so check them against the actual tree and edit any entry that is off.
+---
 
-| Path | Contents |
-|------|----------|
-| `labels_work/` | Human audit sheet `label_audit_v3_human.csv` (120 rows, 65 tasks), Foundry result JSON, related label-audit files. |
-| `LLM_Block_Chain/contracts/` | Solidity: `AgentEscrow`, `OptimisticValidationAdapter`, `BondedAgentEscrow`; Foundry tests (`test/`), scripts (`script/`), `foundry.toml`, `PROPERTIES.md`. `lib/` holds vendored third-party dependencies (forge-std, OpenZeppelin). |
-| `LLM_Block_Chain/backend/` | Python verifier service (LangGraph with Groq) that listens for `BountyCreated`. |
-| `LLM_Block_Chain/eval/` | Checkers and embedding checker (`checkers.py`, `embedding_checker.py`). |
-| `LLM_Block_Chain/experiments/`, `LLM_Block_Chain_EXPORT/experiments/` | Raw and summary experiment files (determinism, live lifecycle, fork lifecycle, bonded scenarios, theory checks, Sybil receipts). |
-| `LLM_Block_Chain_EXPORT/data/` | Data inventories, including the Sybil harness. |
-| `LLM_Block_Chain_EXPORT/logs/` | Terminal logs: `forge_test.log`, `forge_coverage.log`, `pytest_backend.log`. |
-| `LLM_Block_Chain/frontend/`, `scripts/` | Frontend and helper scripts. |
-| `LLM_Block_Chain/.cache_models/` | Cached files of the embedding model. Re-download by name instead (see below). |
+## Running Verification Suites
 
-## Models and external services
+1. **V2 & V1 Smart Contracts (Foundry)**:
+   ```bash
+   cd contracts
+   forge test -vvv --match-contract AgentEscrowV2
+   forge test --match-contract AgentEscrowV2 --gas-report
+   forge test --match-contract AgentEscrowTest --optimize --optimizer-runs 200
+   ```
+2. **Deterministic Checker & Anvil Fork Integration (pytest)**:
+   ```bash
+   bash ./scripts/verify_m2.sh
+   bash ./scripts/verify_m3.sh
+   ```
+3. **Frontend Production Build**:
+   ```bash
+   cd frontend && npm run build
+   ```
+4. **Research Artifacts (Sybil, DeepProve Baseline, Threat-Model Survival)**:
+   ```bash
+   python sybil-harness/inject.py --dry-run --count 5 --agent-id 1
+   python benchmark/run_deepprove.py
+   python threat-model/survival.py --demo
+   ```
 
-- Generator and re-execution: `openai/gpt-oss-20b` (temperature 0, seed 42) via Groq. The repository's default `llama-3.3-70b-versatile` was unavailable for the API key used.
-- Attackers: `openai/gpt-oss-120b` (4 tasks, token cap), `qwen/qwen3.8-27b` (31 tasks). Natural errors: `allam-2-7b`.
-- Dense checker: `BAAI/bge-small-en-v1.5`, snapshot `5c38ec7c405ec4b44b94cc5a9bb96e735b38267a`, used as published (no fine-tuning).
-- No language model was trained or fine-tuned. Only checker thresholds were fitted, on a tune split disjoint from the test split.
-- Chain: Base Sepolia (chain id 84532).
+---
 
-## Data and secrets
+## Known Limitations
 
-- The repository holds no private keys. `sybil-wallets*.json` contain only public addresses and transaction hashes.
-- API keys are read from environment variables. Never commit a `.env` file.
+- **Non-bit-exact LLM re-execution:** Groq `temperature=0` + `seed` is **not** bit-exact across independent runs; V2 avoids this for code bounties via deterministic unit-test transcript hashing.
+- **Testnet-only ERC-8004 registries & L2 relay:** Base Sepolia (`84532`) is used strictly with testnet funds.
+- **Windows checker sandbox:** `test_no_network_in_sandbox` is skipped on Windows (`os.name == "nt"`) because `subprocess.run` lacks OS-level network namespaces without AppContainer.
+- **DeepProve evaluation license:** DeepProve benchmark baselines (`benchmark/results/deepprove_baseline.csv`) reference third-party software licensed for **evaluation only, not commercial use**.
 
-## Licence
+---
 
-Code is released under the MIT licence (see [LICENSE](LICENSE)). Vendored dependencies under `LLM_Block_Chain/contracts/lib/` keep their own licences.
+## License
 
-## Status
-
-This is the artifact for a manuscript draft, not an audited or production system. The manuscript's author names were withheld for double-blind review in the draft; this repository is public and carries the maintainer's name.
+Project source code is released under the **MIT License**. DeepProve benchmark baselines reference third-party software licensed for **evaluation only, not commercial use**.

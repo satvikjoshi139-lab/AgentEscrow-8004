@@ -1,0 +1,21 @@
+# Progress
+
+- **Preflight**: Completed. `FROZEN.md` created (64 files), `paper-v1` tag created at `b17674f`. Base Sepolia `0x8004...C5` = NO-CODE, `0x8004...13` = HAS-CODE, Chain ID = `84532`. Toolchain OK.
+- **M0 (Guardrails)**: Completed. Created `AGENTS.md`, `GATES.md`, `SCOPE.md`, `scripts/verify_m1.sh`..`verify_m6.sh`. Verified `./scripts/verify_m1.sh` runs cleanly.
+- **M1 (Corrected Contract S1–S9 Closed)**: Completed.
+  - Files: `contracts/src/AgentEscrowV2.sol`, `contracts/src/CodeBountyVerifier.sol`, `contracts/test/AgentEscrowV2.t.sol`.
+  - Tests: `forge test -vvv --match-contract AgentEscrowV2` -> 12/12 passed (all 9 `test_S*`, `test_happyPath`, `testFuzz_rewardAndBond`).
+  - Isolated Gas (`--gas-report`): `56,349–181,164` avg gas across lifecycle calls (`AgentEscrowV2` deploy `2,677,374` gas).
+  - Regression: `forge test --match-contract AgentEscrowTest --optimize --optimizer-runs 200` -> 13/13 passed (reentrancy execution trace confirmed under `--optimize` and `--via-ir`).
+- **M1-FIX (Windows PATH Resolution)**: Added `resolve_tool` for `forge`/`cast` to `scripts/verify_m1.sh`..`verify_m6.sh`. Verified `bash ./scripts/verify_m1.sh` prints `PASS m1`.
+- **M2 (Code Checker — J=1 Path)**: Completed.
+  - Files: `backend/app/checker.py`, `backend/tests/test_checker.py`, `scripts/verify_m2.sh`.
+  - Tests: `pytest backend/tests/test_checker.py -v` -> 7 passed, 1 skipped (`test_no_network_in_sandbox` skipped on Windows `nt`).
+  - Determinism: `test_reexecution_hash_stable` passed (identical `transcript_hash` across 2 runs).
+- **M3 (Backend Rewire V2)**: Completed.
+  - Files: `backend/app/db.py`, `backend/app/listener.py`, `backend/app/agent.py`, `backend/app/main.py`, `backend/tests/test_integration.py`, `scripts/verify_m3.sh`.
+  - Integration tests on Anvil fork (Base Sepolia 84532): 4/4 passed (`test_happy_path_settles`, `test_fraud_is_not_paid`, `test_dispute_slashes_agent`, `test_cancel_refunds`).
+- **M4 (Frontend & Telemetry Fix)**: Completed.
+  - `npm run build` passed with 0 errors across `/`, `/agents`, `/bounty/[hash]`, `/dashboard`.
+  - Fixed `frontend/lib/api.ts` (`verdict_hash`/`patch_hash`, `tx_hashes`, normalized status gas mapping) and `frontend/app/dashboard/page.tsx` (`Base Sepolia Anvil fork (84532)` labels).
+- **M5 (L1 Bridge & Deployment Scripts)**: Added `scripts/bridge_to_base.py` and `scripts/deploy_live.py`; executed live Ethereum Sepolia L1→Base Sepolia L2 bridge tx `0xbbcbec6ebd2bccd4d1b587cc4e30e1c35ad4d9631761e17a469be442e1be9307`.

@@ -1,25 +1,57 @@
-﻿.venv*/
-venv*/
-env/
+# Dependencies & virtualenvs
 node_modules/
-.env
-.env.*
-*.key
-*.pem
-__pycache__/
-*.pyc
+.venv/
+.venv_embed/
+venv/
+
+# Model caches & large binaries
+.cache_models/
+*.bin
+*.bundle
+*.zip
+
+# Foundry build & broadcast artifacts
 out/
 cache/
-artifacts/
-site-packages/
-*.bin
-*.safetensors
-*.pt
-*.pth
-*.onnx
-*.zip
-*.dll
-*.pyd
-*.so
+contracts/broadcast/
 
-*.bundle
+# Environment & secrets
+.env
+.env.local
+.env.*.local
+
+# Databases
+*.db
+*.sqlite
+*.sqlite3
+
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Next.js / Frontend
+frontend/.next/
+frontend/out/
+.next/
+
+# Generated experiment & threat-model outputs
+benchmark/results/*.csv
+!benchmark/results/.gitkeep
+threat-model/out/
+
+# Manuscript drafts, report artifacts & screenshot automation
+*.docx
+~$*.docx
+*.pdf
+!contracts/lib/openzeppelin-contracts/**/*.pdf
+report/
+tests/ui_screenshot.py
+scripts/export_submission_package.py
+scripts/generate_*.py
+scripts/master_orchestrator.py
+scripts/run_demo.ps1
+
+# OS / Editor
+.DS_Store
+Thumbs.db
