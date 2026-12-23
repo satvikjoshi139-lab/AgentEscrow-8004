@@ -1,0 +1,27 @@
+Chain ID: 84532
+Deployer: 0x825C46B6012ad4CFE9fB88950eFEaF31d357937d
+Verifier: 0x3c77Fab26adbBc16D2dE4Ec53Dae38240320274C
+Agent: 0x169e4A4d277c7D27d91E6Be3c5631584d5B4A496
+Initial Balance (ETH): 0.009665
+
+CodeBountyVerifier: 0xF3A2E09da7de6865Ff0dfB33BA3D16e1FA9B26E4 (https://sepolia.basescan.org/tx/0xe6df9900a23e8bafc43699197c44a544b05ed278beab63014fe689176c91ac9b)
+AgentEscrowV2: 0xE34bbfe36A75c7D590FeCD8be77432d09D4d62bD (https://sepolia.basescan.org/tx/0x49b5ae9cdb7bce418981770808f3acd4da00db5917e510c9de912eedcccd61f9)
+FundVerifier: https://sepolia.basescan.org/tx/0x4ad30f3b6caee35c9dac3def5c7c71f4002d02d62930795276d34690fb7fdd54
+FundAgent: https://sepolia.basescan.org/tx/0x7516a0f187bfe28f840d7e3743345f4beb5b57f0e933840099c3fdc7ba8286da
+RegisterVerifier: https://sepolia.basescan.org/tx/0x0acc3756ae7ed497c3fc0998fe7a7e0cfa9ff0adf764016591561b4c5537f69d
+BountyA_Honest_RequestHash: 0xfb33ad19420e7b50d0baa58bfdf56c3b2b1fa0ae20c19010fb9b87c151832f34
+BountyA_Honest_Create: https://sepolia.basescan.org/tx/0x1995bb100f99783a2de0aa50fc807a6eef62cfad71f72d816609a4e6fafc2b5a
+BountyA_Honest_Claim: https://sepolia.basescan.org/tx/0x69dff1872d9b6f3e117b952575fce4fae525e5e8d32962c8de72865da227ce25
+BountyA_Honest_Deliver: https://sepolia.basescan.org/tx/0x8d0be05ec5420db2fa1bf7592b3018b7d6810847d75d882a689bc0e1d50813d3
+BountyA_Honest_Verdict(score=100): https://sepolia.basescan.org/tx/0xf4555e72bb50c290b9a511d83f5fafca93dfb6bfca6c1f29442e258b25f7f5ed
+BountyA_Honest_RecordResult(passed=True): https://sepolia.basescan.org/tx/0xb99a69f5cd6c4d8af0364ac028885af3dad7d09b4b7da788ee95f77b474e51da
+BountyA_Honest_Finalize(block=75585632, gas=93120, payout=0.0006ETH): https://sepolia.basescan.org/tx/0xfcb2449550b965368e3116871ad7a5e967e599618ebe31de9ed8e9a7002ac796
+BountyB_Fraud_RequestHash: 0xbb0b96bf179a199bddf5f5ca6124a6458658603493f1320cd78fedd4a03bcb49
+BountyB_Fraud_Create: https://sepolia.basescan.org/tx/0xa1d06694d96f23238524c4dc53280d1064b6a85067024e428db7c1b592d3bd87
+BountyB_Fraud_Claim: https://sepolia.basescan.org/tx/0xc394895c8f0c7da35d51ec21d056268a1fc4e5435c30fa3f7ce5504959ea6689
+BountyB_Fraud_Deliver: https://sepolia.basescan.org/tx/0x34de0566561d74e1a5e100396f7e3c9faa5ea0f69145f77f9b8a6b7f74e73fdd
+BountyB_Fraud_Verdict(score=0): https://sepolia.basescan.org/tx/0xdd298c52597cf1c339f99c980e4af3c12ca5cb932fb7872e954ffca64b9e908a
+BountyB_Fraud_RecordResult(passed=False): https://sepolia.basescan.org/tx/0xf6e21161f9d236837930e2f9073c24f71012d4399d10bf01ea181ed7cd3dfa67
+BountyB_Fraud_OpenDisputeSlash: https://sepolia.basescan.org/tx/0x7d951ee4783d586dc64f30d920b09c970ae2ecae096855704294b74b84b0b0e7
+
+Final Deployer Balance (ETH): 0.006839

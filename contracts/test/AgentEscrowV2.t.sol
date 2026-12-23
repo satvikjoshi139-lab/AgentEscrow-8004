@@ -28,7 +28,7 @@ contract AgentEscrowV2Test is Test {
 
     function setUp() public {
         verifierContract = new CodeBountyVerifier();
-        escrow = new AgentEscrowV2(address(verifierContract));
+        escrow = new AgentEscrowV2(address(verifierContract), 0.01 ether, 0.01 ether, 0.005 ether, 0.01 ether);
 
         verifier1 = vm.addr(verifier1Pk);
         verifier2 = vm.addr(verifier2Pk);
@@ -204,5 +204,50 @@ contract AgentEscrowV2Test is Test {
         uint256 agBefore = agent.balance;
         escrow.finalize(req);
         assertEq(agent.balance, agBefore + reward + bondA);
+    }
+
+    function test_unauthorizedRecordResult_reverts() public {
+        bytes32 req = _createClaimDeliver(agent, 0.1 ether);
+        vm.prank(challenger);
+        vm.expectRevert(CodeBountyVerifier.UnauthorizedRunner.selector);
+        verifierContract.recordResult(req, testSuiteHash, patchHash, transcriptHash, false);
+    }
+
+    function test_disputeBeforeRecord_reverts() public {
+        bytes32 req = _createClaimDeliver(agent, 0.1 ether);
+        vm.prank(challenger);
+        vm.expectRevert(AgentEscrowV2.ResultNotRecorded.selector);
+        escrow.openDispute{value: 0.01 ether}(req);
+    }
+
+    function test_failedVerdict_refundsWithoutLockup() public {
+        bytes32 req = _createClaimDeliver(agent, 0.1 ether);
+        bytes memory sig = _signVerdict(verifier1Pk, req, patchHash, 0, 1);
+        escrow.submitVerdict(req, patchHash, 0, 1, sig);
+
+        vm.warp(block.timestamp + escrow.T_C() + 1);
+        uint256 reqBefore = requester.balance;
+        uint256 agBefore = agent.balance;
+        escrow.refundDisputedOrFailed(req);
+
+        assertEq(requester.balance, reqBefore + 0.105 ether);
+        assertEq(agent.balance, agBefore + 0.01 ether);
+    }
+
+    function test_conflictingVerdict_refundsAfterDeadline() public {
+        bytes32 req = _createClaimDeliver(agent, 0.1 ether);
+        bytes memory sig1 = _signVerdict(verifier1Pk, req, patchHash, 100, 1);
+        bytes memory sig2 = _signVerdict(verifier2Pk, req, patchHash, 0, 1);
+
+        escrow.submitVerdict(req, patchHash, 100, 1, sig1);
+        escrow.submitVerdict(req, patchHash, 0, 1, sig2);
+
+        vm.warp(block.timestamp + escrow.T_C() + 1);
+        uint256 reqBefore = requester.balance;
+        uint256 agBefore = agent.balance;
+        escrow.refundDisputedOrFailed(req);
+
+        assertEq(requester.balance, reqBefore + 0.105 ether);
+        assertEq(agent.balance, agBefore + 0.01 ether);
     }
 }

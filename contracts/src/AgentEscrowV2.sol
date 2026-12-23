@@ -16,10 +16,10 @@ contract AgentEscrowV2 is ReentrancyGuard {
     uint256 public constant T_C = 1 hours;
     uint256 public constant T_F = 30 days;
 
-    uint256 public constant B_V_MIN = 0.01 ether;
-    uint256 public constant B_A_MIN = 0.01 ether;
-    uint256 public constant B_R_MIN = 0.005 ether;
-    uint256 public constant B_C_MIN = 0.01 ether;
+    uint256 public immutable B_V_MIN;
+    uint256 public immutable B_A_MIN;
+    uint256 public immutable B_R_MIN;
+    uint256 public immutable B_C_MIN;
 
     CodeBountyVerifier public immutable verifierContract;
 
@@ -62,6 +62,7 @@ contract AgentEscrowV2 is ReentrancyGuard {
     event DisputeOpened(bytes32 indexed requestHash, address indexed challenger, bool upheld);
     event BountyFinalized(bytes32 indexed requestHash, address indexed agent, uint256 payout);
     event BountyCancelled(bytes32 indexed requestHash, address indexed requester);
+    event BountyRefunded(bytes32 indexed requestHash, address indexed requester);
     event FraudProven(bytes32 indexed requestHash, address indexed challenger, uint256 recovery);
 
     error InvalidAgent();
@@ -86,10 +87,22 @@ contract AgentEscrowV2 is ReentrancyGuard {
     error FraudWindowClosed();
     error FraudNotProven();
     error AlreadyFraudClaimed();
+    error ResultNotRecorded();
+    error CannotRefund();
     error TransferFailed();
 
-    constructor(address _verifierContract) {
+    constructor(
+        address _verifierContract,
+        uint256 _minBondV,
+        uint256 _minBondA,
+        uint256 _minBondR,
+        uint256 _minBondC
+    ) {
         verifierContract = CodeBountyVerifier(_verifierContract);
+        B_V_MIN = _minBondV;
+        B_A_MIN = _minBondA;
+        B_R_MIN = _minBondR;
+        B_C_MIN = _minBondC;
     }
 
     function registerVerifier() external payable {
@@ -203,7 +216,8 @@ contract AgentEscrowV2 is ReentrancyGuard {
         if (!b.delivered) revert NotDelivered();
         if (msg.value < B_C_MIN) revert InsufficientBond();
 
-        (bool passed,) = _safeVerify(requestHash);
+        (bool exists, bool passed,) = _safeVerifyWithStatus(requestHash);
+        if (!exists) revert ResultNotRecorded();
 
         if (!passed) {
             // Upheld: agent loses bondA (split 50/50 challenger + requester); challenger gets bondC back; requester gets reward + bondR
@@ -259,6 +273,24 @@ contract AgentEscrowV2 is ReentrancyGuard {
         emit BountyCancelled(requestHash, b.requester);
     }
 
+    /// @notice Refund requester and return agent bond when a delivered bounty has a failing or disputed verdict after T_C.
+    function refundDisputedOrFailed(bytes32 requestHash) external nonReentrant {
+        Bounty storage b = bounties[requestHash];
+        if (b.requester == address(0)) revert BountyNotFound();
+        if (b.settled) revert AlreadySettled();
+        if (b.verdictCount == 0) revert NoVerdict();
+        if (b.lastPassed && !b.disputed) revert CannotRefund();
+        if (block.timestamp < b.challengeDeadline) revert ChallengeWindowActive();
+
+        b.settled = true;
+        _safeTransfer(b.requester, b.reward + b.bondR);
+        if (b.bondA > 0) {
+            _safeTransfer(b.agent, b.bondA);
+        }
+
+        emit BountyRefunded(requestHash, b.requester);
+    }
+
     function submitFraudProof(bytes32 requestHash) external nonReentrant {
         Bounty storage b = bounties[requestHash];
         if (b.requester == address(0)) revert BountyNotFound();
@@ -266,7 +298,8 @@ contract AgentEscrowV2 is ReentrancyGuard {
         if (b.fraudClaimed) revert AlreadyFraudClaimed();
         if (block.timestamp > b.finalizedAt + T_F) revert FraudWindowClosed();
 
-        (bool passed,) = _safeVerify(requestHash);
+        (bool exists, bool passed,) = _safeVerifyWithStatus(requestHash);
+        if (!exists) revert ResultNotRecorded();
         if (passed) revert FraudNotProven();
 
         b.fraudClaimed = true;
@@ -280,11 +313,15 @@ contract AgentEscrowV2 is ReentrancyGuard {
         emit FraudProven(requestHash, msg.sender, recovery);
     }
 
-    function _safeVerify(bytes32 requestHash) internal view returns (bool passed, bytes32 transcriptHash) {
-        try verifierContract.verify(requestHash) returns (bool p, bytes32 t) {
-            return (p, t);
+    function _safeVerifyWithStatus(bytes32 requestHash)
+        internal
+        view
+        returns (bool exists, bool passed, bytes32 transcriptHash)
+    {
+        try verifierContract.verifyWithStatus(requestHash) returns (bool e, bool p, bytes32 t) {
+            return (e, p, t);
         } catch {
-            return (false, bytes32(0));
+            return (false, false, bytes32(0));
         }
     }
 

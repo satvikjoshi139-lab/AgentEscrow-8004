@@ -59,7 +59,14 @@ def anvil_env(tmp_path_factory: pytest.TempPathFactory):
         return w3.eth.contract(address=rcpt["contractAddress"], abi=artifact_json["abi"])
 
     verifier_c = deploy(verifier_json)
-    escrow_c = deploy(escrow_json, verifier_c.address)
+    escrow_c = deploy(
+        escrow_json,
+        verifier_c.address,
+        Web3.to_wei(0.01, "ether"),
+        Web3.to_wei(0.01, "ether"),
+        Web3.to_wei(0.005, "ether"),
+        Web3.to_wei(0.01, "ether"),
+    )
 
     # Register verifier
     tx = escrow_c.functions.registerVerifier().build_transaction(
